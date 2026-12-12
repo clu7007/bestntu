@@ -1,0 +1,1529 @@
+{
+ "categories": [
+  {
+   "id": "school",
+   "name": "校務",
+   "desc": "系統入口、選課、雙輔與校園服務",
+   "groups": [
+    {
+     "name": "系統入口",
+     "items": [
+      {
+       "t": "My NTU",
+       "u": "https://my.ntu.edu.tw/",
+       "pin": 1
+      },
+      {
+       "t": "NTU COOL",
+       "u": "https://cool.ntu.edu.tw/",
+       "pin": 1
+      },
+      {
+       "t": "NTU Webmail",
+       "u": "https://wmail1.cc.ntu.edu.tw/rc/?_task=mail&_mbox=INBOX",
+       "pin": 1
+      },
+      {
+       "t": "NTU EPO",
+       "u": "https://portal.aca.ntu.edu.tw/eportfolio/",
+       "pin": 1
+      },
+      {
+       "t": "WeBWorK",
+       "u": "http://webwork.math.ntu.edu.tw/webwork2/114_Calculus2_10_13/",
+       "pin": 1
+      },
+      {
+       "t": "網路選課系統",
+       "u": "https://if192.aca.ntu.edu.tw/index.php"
+      },
+      {
+       "t": "台大活動報名系統",
+       "u": "https://my.ntu.edu.tw/actregister/sessionList.aspx?actID=2025M100_04",
+       "pin": 1
+      },
+      {
+       "t": "NTUST MOODLE",
+       "u": "https://moodle2.ntust.edu.tw/",
+       "pin": 1
+      }
+     ]
+    },
+    {
+     "name": "選課與成績",
+     "items": [
+      {
+       "t": "臺大課程網",
+       "u": "https://course.ntu.edu.tw/"
+      },
+      {
+       "t": "NTU Rating",
+       "u": "https://rating.myntu.me/"
+      },
+      {
+       "t": "教授評價網",
+       "u": "https://urschool.org/ntu/tag/2178"
+      },
+      {
+       "t": "台大成績分布網",
+       "u": "https://ilujack.github.io/NTU-grading.github.io/"
+      },
+      {
+       "t": "106~110年成績分布比例",
+       "u": "https://docs.google.com/spreadsheets/u/0/d/19SBmbcWyqOb6T5s4HS5NDVxaNxheDztwHMlpNcAlHqo/htmlview"
+      },
+      {
+       "t": "台大歷年課程評價&成績比例 表單/統計結果 統整",
+       "u": "https://www.dcard.tw/f/ntu/p/256267037"
+      },
+      {
+       "t": "加簽攻略",
+       "u": "https://www.dcard.tw/f/ntu/p/239779495?cid=1f22d3c7-ba18-498c-b9a1-c1cb3356745f"
+      },
+      {
+       "t": "台大停休指南",
+       "u": "https://www.dcard.tw/f/ntu/p/241971983?cid=1d758131-986e-46d0-8369-8d0b4347ec5c"
+      },
+      {
+       "t": "學分學程",
+       "u": "https://ifsel3.aca.ntu.edu.tw/cou_stu/index.php/cur/cur-list"
+      },
+      {
+       "t": "臺大領域專長查詢系統",
+       "u": "https://specom.aca.ntu.edu.tw/?lang=zh"
+      },
+      {
+       "t": "必修選修學分查詢",
+       "u": "http://140.112.161.31/NTUVoxCourse/index.php/uquery/index"
+      },
+      {
+       "t": "臺大暑修網站",
+       "u": "https://coursemap.aca.ntu.edu.tw/summer/faq.html"
+      }
+     ]
+    },
+    {
+     "name": "雙主修與輔系",
+     "items": [
+      {
+       "t": "雙主修辦法 (PDF)",
+       "u": "https://www.aca.ntu.edu.tw/WebUPD/aca/UAADRules/%E9%9B%99%E4%B8%BB%E4%BF%AE%E8%BE%A6%E6%B3%95.pdf"
+      },
+      {
+       "t": "輔系辦法 (PDF)",
+       "u": "https://www.aca.ntu.edu.tw/WebUPD/aca/UAADRules/%E8%BC%94%E7%B3%BB%E8%BE%A6%E6%B3%95.pdf"
+      },
+      {
+       "t": "雙輔申請系統",
+       "u": "https://exam.aca.ntu.edu.tw/fcc/index.aspx"
+      },
+      {
+       "t": "雙主修／輔系申請結果查詢",
+       "u": "https://reg227.aca.ntu.edu.tw/tmd/stuquery/"
+      },
+      {
+       "t": "歷年雙輔錄取資料",
+       "u": "https://docs.google.com/spreadsheets/d/1Y32pM_tAkgcgbK1TZktkKxQdOXIyIVwcW7IrC9P2JT0/edit?gid=1393985196#gid=1393985196"
+      }
+     ]
+    },
+    {
+     "name": "校園服務",
+     "items": [
+      {
+       "t": "台大布告欄",
+       "u": "https://ann.cc.ntu.edu.tw/"
+      },
+      {
+       "t": "台大國際事務處",
+       "u": "https://oia.ntu.edu.tw/"
+      },
+      {
+       "t": "台大心理健康補助",
+       "u": "https://advisory.ntu.edu.tw/CMS/Page/196"
+      },
+      {
+       "t": "台大學生財務支援",
+       "u": "https://my.ntu.edu.tw/fao/search.aspx",
+       "pin": 1
+      },
+      {
+       "t": "圖書館演練室借用",
+       "u": "https://www.lib.ntu.edu.tw/node/4589",
+       "pin": 1
+      },
+      {
+       "t": "臺大學習規劃辦公室",
+       "u": "https://aaoffice.ntu.edu.tw/Appointment"
+      },
+      {
+       "t": "台大語言進修課程",
+       "u": "https://www.ntulc.ntu.edu.tw/"
+      },
+      {
+       "t": "台大雙語學習網",
+       "u": "https://cbe.ntu.edu.tw/"
+      },
+      {
+       "t": "臺大社團一覽表",
+       "u": "https://osa_activity.ntu.edu.tw/club/list/type/6/page/2"
+      },
+      {
+       "t": "臺大智慧停車系統",
+       "u": "https://parking.ntu.edu.tw/"
+      }
+     ]
+    },
+    {
+     "name": "新生指南",
+     "items": [
+      {
+       "t": "台大新生入學服務網",
+       "u": "https://reg.aca.ntu.edu.tw/newstu/UND/INDEX.htm"
+      },
+      {
+       "t": "台大新生入學指南",
+       "u": "https://drive.google.com/file/d/14SHUbzQIl458sIEc65BFlEWPzdBouHoQ/view"
+      },
+      {
+       "t": "台大生活指南",
+       "u": "https://hackmd.io/@arctan/HyAhlAVWt"
+      },
+      {
+       "t": "那些有關台大的事情",
+       "u": "https://rutw.github.io/ntuguide/#/"
+      },
+      {
+       "t": "闖蕩台大有資源",
+       "u": "https://bodypsychk1-osa.cloud.ntu.edu.tw/file/fuel_your_journey_with_NTUs_resources.pdf"
+      },
+      {
+       "t": "給新生的台大地圖",
+       "u": "https://maps.app.goo.gl/XmzvXXmiB7Zm7SwG9?g_st=i"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "finance",
+   "name": "金融投資",
+   "desc": "市場數據、台股研究、財報、新聞與量化",
+   "groups": [
+    {
+     "name": "市場與數據",
+     "items": [
+      {
+       "t": "財報狗",
+       "u": "https://statementdog.com/analysis/BRK.B",
+       "pin": 1
+      },
+      {
+       "t": "Stock Analysis (ETF)",
+       "u": "https://stockanalysis.com/etf/",
+       "pin": 1
+      },
+      {
+       "t": "Trading Economics 初領失業金",
+       "u": "https://tradingeconomics.com/united-states/jobless-claims",
+       "pin": 1
+      },
+      {
+       "t": "Statista",
+       "u": "https://www.statista.com/topics/8464/manda-in-the-luxury-goods-sector/#topicOverview",
+       "pin": 1
+      },
+      {
+       "t": "Omdia 產業研究",
+       "u": "https://omdia.tech.informa.com/"
+      },
+      {
+       "t": "FRED 總經數據",
+       "u": "https://fred.stlouisfed.org/"
+      },
+      {
+       "t": "Finviz 選股與熱力圖",
+       "u": "https://finviz.com/"
+      },
+      {
+       "t": "TradingView",
+       "u": "https://www.tradingview.com/"
+      },
+      {
+       "t": "Investing.com 經濟日曆",
+       "u": "https://www.investing.com/economic-calendar/"
+      },
+      {
+       "t": "CME FedWatch 降息機率",
+       "u": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html"
+      },
+      {
+       "t": "Damodaran Online (估值資料)",
+       "u": "https://pages.stern.nyu.edu/~adamodar/"
+      }
+     ]
+    },
+    {
+     "name": "台股研究",
+     "items": [
+      {
+       "t": "公開資訊觀測站",
+       "u": "https://mops.twse.com.tw/"
+      },
+      {
+       "t": "公開資訊觀測站電子書 (財報 PDF)",
+       "u": "https://doc.twse.com.tw/server-java/t57sb01"
+      },
+      {
+       "t": "Goodinfo 台灣股市資訊網",
+       "u": "https://goodinfo.tw/tw/index.asp"
+      },
+      {
+       "t": "Yahoo 股市",
+       "u": "https://tw.stock.yahoo.com/"
+      },
+      {
+       "t": "經濟日報",
+       "u": "https://money.udn.com/money/index"
+      },
+      {
+       "t": "優分析",
+       "u": "https://uanalyze.com.tw/"
+      },
+      {
+       "t": "股感",
+       "u": "https://www.stockfeel.com.tw/"
+      },
+      {
+       "t": "MoneyDJ 理財網",
+       "u": "https://www.moneydj.com/"
+      },
+      {
+       "t": "FinMind 台股資料 API",
+       "u": "https://finmindtrade.com/"
+      }
+     ]
+    },
+    {
+     "name": "財報與逐字稿",
+     "items": [
+      {
+       "t": "SEC EDGAR (美股 10-K、10-Q)",
+       "u": "https://www.sec.gov/edgar/search/"
+      },
+      {
+       "t": "EDINET DB (日股財報)",
+       "u": "https://edinetdb.jp/"
+      },
+      {
+       "t": "Earnings Whispers",
+       "u": "https://www.earningswhispers.com/"
+      },
+      {
+       "t": "Motley Fool 法說會逐字稿",
+       "u": "https://www.fool.com/earnings-call-transcripts/"
+      },
+      {
+       "t": "Craft 公司資料",
+       "u": "https://craft.co/"
+      },
+      {
+       "t": "AlphaMemo (會議逐字稿 memo)",
+       "u": "https://www.alphamemo.ai/"
+      }
+     ]
+    },
+    {
+     "name": "新聞與報告",
+     "items": [
+      {
+       "t": "華爾街見聞",
+       "u": "https://wallstreetcn.com/",
+       "pin": 1
+      },
+      {
+       "t": "Mega 投資報告",
+       "u": "https://mega.nz/login",
+       "pin": 1
+      },
+      {
+       "t": "News reports 表單",
+       "u": "https://forms.gle/uJW8YpurHKs79pQW9",
+       "pin": 1
+      }
+     ]
+    },
+    {
+     "name": "研究資料庫",
+     "items": [
+      {
+       "t": "台大經濟系資料庫",
+       "u": "https://ntu-econ.github.io/database/folder/01/1iHqnZvvTuCUpzawRUGP9SOArqx0U76po"
+      },
+      {
+       "t": "管院金融資料庫",
+       "u": "https://management.ntu.edu.tw/service/Fin_DB"
+      }
+     ]
+    },
+    {
+     "name": "量化",
+     "items": [
+      {
+       "t": "Whale Quant 量化投資教程",
+       "u": "https://datawhalechina.github.io/whale-quant/#/./ch01_%E6%8A%95%E8%B5%84%E4%B8%8E%E9%87%8F%E5%8C%96%E6%8A%95%E8%B5%84/ch01_%E6%8A%95%E8%B5%84%E4%B8%8E%E9%87%8F%E5%8C%96%E6%8A%95%E8%B5%84"
+      },
+      {
+       "t": "量化交易學習路徑 (GPT)",
+       "u": "https://chatgpt.com/share/68dd36c6-e480-8006-9485-3cf74e1f45be"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "learn",
+   "name": "學習",
+   "desc": "線上課程、語言、數學、程式與興趣",
+   "groups": [
+    {
+     "name": "線上課程",
+     "items": [
+      {
+       "t": "Coursera (英文)",
+       "u": "https://www.coursera.org/"
+      },
+      {
+       "t": "edX (英文)",
+       "u": "https://www.edx.org/"
+      },
+      {
+       "t": "classcentral 大學線上課程搜尋平台",
+       "u": "https://www.classcentral.com/"
+      },
+      {
+       "t": "台大開放式課程",
+       "u": "https://ocw.aca.ntu.edu.tw/"
+      },
+      {
+       "t": "MIT 開放式課程",
+       "u": "https://ocw.mit.edu/search/#cat=humanities&subcat=language&spec=japanese"
+      },
+      {
+       "t": "各式課程 (中文)",
+       "u": "https://jibaoviewer.com/explore"
+      },
+      {
+       "t": "Cafetalk 各種技能學習",
+       "u": "https://cafetalk.com/?lang=zh_hant"
+      },
+      {
+       "t": "全國夏季學院 (暑期課程)",
+       "u": "https://www.n2.org.tw/"
+      },
+      {
+       "t": "台灣全民學習平台",
+       "u": "https://taiwanlife.org/?redirect=0"
+      },
+      {
+       "t": "小小整理網站 (語言、學科)",
+       "u": "https://smallcollation.blogspot.com/#gsc.tab=0"
+      }
+     ]
+    },
+    {
+     "name": "英文與檢定",
+     "items": [
+      {
+       "t": "Engoo 英文資源平台",
+       "u": "https://engoo.com.tw/app/materials/en"
+      },
+      {
+       "t": "Episoden 免費英文口說平台",
+       "u": "https://www.episoden.com/en/"
+      },
+      {
+       "t": "英文說寫能力檢測平台 TEEMI",
+       "u": "https://teemi.tw/"
+      },
+      {
+       "t": "培力英檢平台",
+       "u": "https://bestep.tw/Resource/detail?id=6e3feab69aef4b23b13a61e1bbdc9669"
+      },
+      {
+       "t": "Easy test 免費英檢模擬題庫資源",
+       "u": "https://www.easytest.com.tw/index.aspx?A=login"
+      },
+      {
+       "t": "隨機英文單字生成網站",
+       "u": "https://randomwordgenerator.com/"
+      },
+      {
+       "t": "GMAT 準備心得 (Dustin)",
+       "u": "https://dustingmat.com/archives/4614"
+      },
+      {
+       "t": "GMAT 自修心得",
+       "u": "https://medium.com/@lily410363/%E8%87%AA%E4%BF%AEgmat%E8%B3%87%E6%BA%90%E5%A4%A7%E8%A3%9C%E5%B8%96-%E4%B8%8D%E8%A3%9C%E7%BF%92%E4%B9%9F%E8%83%BD%E6%AE%BAg%E4%B8%80%E6%88%B0%E7%B6%93%E9%A9%97%E5%88%86%E4%BA%AB-b33fb49e66eb"
+      },
+      {
+       "t": "GMAT 資源整理 (Dustin)",
+       "u": "https://dustingmat.com/gmat-resources"
+      },
+      {
+       "t": "GRE 準備資源",
+       "u": "https://hackmd.io/@yiping514/HymiSIkrO"
+      },
+      {
+       "t": "Anki 記憶卡",
+       "u": "https://apps.ankiweb.net/"
+      },
+      {
+       "t": "ETS (GRE、TOEFL)",
+       "u": "https://www.ets.org/"
+      }
+     ]
+    },
+    {
+     "name": "日語與其他語言",
+     "items": [
+      {
+       "t": "多國語言習得活動網",
+       "u": "https://polyglot.tw/cafe/"
+      },
+      {
+       "t": "速讀語言網站",
+       "u": "https://www.languageweb.net/"
+      },
+      {
+       "t": "marumaru 唱歌學日語",
+       "u": "https://www.marumaru-x.com/japanese-song"
+      },
+      {
+       "t": "日檢大全",
+       "u": "https://mega.nz/folder/TZNHnBJR#pUz9aSiOKN1j2G1ToxaKsA"
+      },
+      {
+       "t": "何必日語網站",
+       "u": "https://www.yes588.com.tw/%e4%bd%95%e5%8d%9a%e5%a3%ab%e5%88%86%e4%ba%ab%e8%b3%87%e6%96%99%e5%ba%ab/"
+      },
+      {
+       "t": "漫畫學日語網站",
+       "u": "https://anime-manga.jp/"
+      },
+      {
+       "t": "日語單字發音",
+       "u": "https://www.gavo.t.u-tokyo.ac.jp/ojad/zho/pages/home"
+      },
+      {
+       "t": "日語學習網站",
+       "u": "https://marugoto.jpf.go.jp/sitemap/"
+      },
+      {
+       "t": "簡明日語",
+       "u": "https://www3.nhk.or.jp/nhkworld/lesson/zt/"
+      },
+      {
+       "t": "50音測驗",
+       "u": "https://www.zhangkang.org/kana/"
+      },
+      {
+       "t": "日語線上課",
+       "u": "https://www.bilibili.com/video/BV12d4y1o7Gc/?spm_id_from=333.788.videopod.episodes&vd_source=e8c3cd060ecd6c6dd436c12c92e7efc2&p=12"
+      },
+      {
+       "t": "Jisho 日語字典",
+       "u": "https://jisho.org/"
+      },
+      {
+       "t": "NHK News Web Easy",
+       "u": "https://www3.nhk.or.jp/news/easy/"
+      }
+     ]
+    },
+    {
+     "name": "數學",
+     "items": [
+      {
+       "t": "台大數學網",
+       "u": "https://episte.math.ntu.edu.tw/entries/"
+      },
+      {
+       "t": "臺大微積分教學網站",
+       "u": "https://www.math.ntu.edu.tw/~calc/course.html"
+      },
+      {
+       "t": "微積分總動員",
+       "u": "https://sites.google.com/site/calculusteaching/home/calculus/exercises"
+      },
+      {
+       "t": "Desmos 繪圖計算機",
+       "u": "https://www.desmos.com/calculator"
+      }
+     ]
+    },
+    {
+     "name": "程式與工具",
+     "items": [
+      {
+       "t": "FreeCodeCamp",
+       "u": "https://www.freecodecamp.org/"
+      },
+      {
+       "t": "CS 自學資源",
+       "u": "https://www.notion.so/10ee143c388f800c872bc9bfc3166931?source=copy_link"
+      },
+      {
+       "t": "IT 證書刷題網站",
+       "u": "https://www.examprepper.co/"
+      },
+      {
+       "t": "IOT 資料檔案 (自用)",
+       "u": "https://drive.google.com/drive/folders/16CcLopa2zyiI-UBgKX8dTiKQkMQI6s1k?usp=sharing"
+      },
+      {
+       "t": "Excel進階實務應用",
+       "u": "https://homepage.ntu.edu.tw/~huangsl/exceladv/#outline"
+      },
+      {
+       "t": "LeetCode",
+       "u": "https://leetcode.com/"
+      },
+      {
+       "t": "Kaggle",
+       "u": "https://www.kaggle.com/"
+      }
+     ]
+    },
+    {
+     "name": "音樂",
+     "items": [
+      {
+       "t": "樂理網站",
+       "u": "https://bestntu.neocities.org/"
+      },
+      {
+       "t": "鋼琴全套教學",
+       "u": "https://www.bilibili.com/video/BV1RS411F7LR/?spm_id_from=333.1387.favlist.content.click&vd_source=e8c3cd060ecd6c6dd436c12c92e7efc2"
+      },
+      {
+       "t": "樂理教學",
+       "u": "https://www.bilibili.com/video/BV14p4y1e7TV/?spm_id_from=333.1387.favlist.content.click&vd_source=e8c3cd060ecd6c6dd436c12c92e7efc2"
+      },
+      {
+       "t": "Music Theory訓練網站",
+       "u": "https://www.musictheory.net/lessons"
+      },
+      {
+       "t": "音樂 (二) 線上課程資料",
+       "u": "https://jibaoviewer.com/project/5a165e8cd4fbab505d933978"
+      },
+      {
+       "t": "和弦進行查詢網站",
+       "u": "https://chordify.net/chords/tian-shinokuroba-divela-feat-jing-yinrin-divela-official"
+      },
+      {
+       "t": "樂理資源專區",
+       "u": "https://tianyanstudio.blogspot.com/2016/07/blog-post_24.html?m=1"
+      },
+      {
+       "t": "人人鋼琴網(偏流行)",
+       "u": "https://tw.everyonepiano.com/Music-search/?word=sincerely&come=web"
+      },
+      {
+       "t": "IMSLP (偏古典)",
+       "u": "https://imslp.org/"
+      },
+      {
+       "t": "布拉格音樂檢定(樂理、鋼琴)",
+       "u": "https://pragues.com.tw/product/w%e6%a8%82%e7%90%86%e6%aa%a2%e5%ae%9a"
+      },
+      {
+       "t": "動漫鋼琴基礎教程 (ACG)",
+       "u": "https://www.bilibili.com/video/BV1rFvkeiEmA/?spm_id_from=333.337.search-card.all.click&vd_source=e8c3cd060ecd6c6dd436c12c92e7efc2"
+      },
+      {
+       "t": "MuseScore 樂譜",
+       "u": "https://musescore.com/"
+      }
+     ]
+    },
+    {
+     "name": "書籍",
+     "items": [
+      {
+       "t": "Z-library.sk",
+       "u": "https://z-library.sk/"
+      },
+      {
+       "t": "Openstax 免費大學課本原文書",
+       "u": "https://openstax.org/"
+      },
+      {
+       "t": "Libby 線上圖書館(書辦理借閱證)",
+       "u": "https://libbyapp.com/interview/welcome#doYouHaveACard"
+      },
+      {
+       "t": "Libgen 免費圖書館",
+       "u": "https://www.libgen.is/"
+      },
+      {
+       "t": "大學物理檔案 (普物、量子場論)",
+       "u": "https://drive.google.com/drive/folders/1-7MsV0ut1ozfkI9O4Arzdy5nsNyjBVip?usp=sharing"
+      }
+     ]
+    },
+    {
+     "name": "興趣技能",
+     "items": [
+      {
+       "t": "西洋棋自學資源推薦",
+       "u": "https://docs.google.com/document/d/1u1YeMY4rhEPEQPTW7Ym9kEIhp5zFLSUaMyt9z268Mr4/edit?tab=t.0"
+      },
+      {
+       "t": "化妝",
+       "u": "https://myship.7-11.com.tw/general/detail/GM2412088527836?mcp_token=eyJwaWQiOjIxNTMzNjksInNpZCI6MTE2ODMzNTkyMSwiYXgiOiIxNWRlMDcyNzMxNWMzNjEzOGVmZjU3YjlhOTU0Njk2MCIsInRzIjoxNzUzNTAyMTkxLCJleHAiOjE3NTU5MjEzOTF9.NQChZgivIKwRYCVGuGUHrwRNNVkrNTzmDGeT__kv3GY"
+      },
+      {
+       "t": "銷售",
+       "u": "https://www.bilibili.com/video/BV16X4y1R7wA/?spm_id_from=333.1387.favlist.content.click&vd_source=e8c3cd060ecd6c6dd436c12c92e7efc2"
+      },
+      {
+       "t": "微表情",
+       "u": "https://www.bilibili.com/video/BV1rw411p79c/?spm_id_from=333.788.videopod.episodes&vd_source=e8c3cd060ecd6c6dd436c12c92e7efc2&p=2"
+      },
+      {
+       "t": "練聲",
+       "u": "https://www.bilibili.com/video/BV1HT421D7W8/?spm_id_from=333.788.videopod.episodes&vd_source=e8c3cd060ecd6c6dd436c12c92e7efc2&p=2"
+      },
+      {
+       "t": "procreate 課程",
+       "u": "https://b23.tv/GXuCq3C"
+      }
+     ]
+    },
+    {
+     "name": "研究與圖書館",
+     "items": [
+      {
+       "t": "台大圖書館",
+       "u": "https://www.lib.ntu.edu.tw/"
+      },
+      {
+       "t": "Google Scholar",
+       "u": "https://scholar.google.com/"
+      },
+      {
+       "t": "Zotero (文獻管理)",
+       "u": "https://www.zotero.org/"
+      },
+      {
+       "t": "Connected Papers (論文關係圖)",
+       "u": "https://www.connectedpapers.com/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "AI 工具",
+   "desc": "讀書、研究、視覺化與生成",
+   "groups": [
+    {
+     "name": "學習與研究",
+     "items": [
+      {
+       "t": "Notebooklm (讀懂PDF、生成Podcast)",
+       "u": "https://notebooklm.google/"
+      },
+      {
+       "t": "ChatPDF (與PDF對話)",
+       "u": "https://www.chatpdf.com/zh-TW"
+      },
+      {
+       "t": "Turbo ai (學習助手)",
+       "u": "https://www.turbolearn.ai/dashboard"
+      },
+      {
+       "t": "Storm (學術文章生成)",
+       "u": "https://storm.genie.stanford.edu/"
+      },
+      {
+       "t": "Felo (快速生成心智圖、簡報)",
+       "u": "https://felo.ai/zh-Hant/search"
+      },
+      {
+       "t": "Turboscribe (語音轉文字)",
+       "u": "https://turboscribe.ai/zh-TW/dashboard",
+       "pin": 1
+      },
+      {
+       "t": "生成式ai、人工智慧與機器學習",
+       "u": "https://drive.google.com/drive/folders/1hpoVsIwYkd4U1XN4SpktqPR7Gp4f-34U?usp=drive_link"
+      },
+      {
+       "t": "如何用ai幫助學習",
+       "u": "https://www.playpcesor.com/2025/05/deep-research-google-6.html"
+      },
+      {
+       "t": "各類AI提示詞大全",
+       "u": "https://github.com/dontriskit/awesome-ai-system-prompts/tree/main"
+      }
+     ]
+    },
+    {
+     "name": "視覺化與簡報",
+     "items": [
+      {
+       "t": "Napkin ai (簡報視覺化)",
+       "u": "https://app.napkin.ai/signin"
+      },
+      {
+       "t": "Flourish ai (數據視覺化)",
+       "u": "https://flourish.studio/"
+      }
+     ]
+    },
+    {
+     "name": "生成與通用",
+     "items": [
+      {
+       "t": "Google AI Studio",
+       "u": "https://aistudio.google.com/prompts/new_chat"
+      },
+      {
+       "t": "WolframAlpha (數學計算)",
+       "u": "https://www.wolframalpha.com/"
+      },
+      {
+       "t": "Suno ai (生成音樂)",
+       "u": "https://suno.com/home"
+      },
+      {
+       "t": "Wegic (生成網站)",
+       "u": "https://wegic.ai/zh-hk"
+      },
+      {
+       "t": "Claude",
+       "u": "https://claude.ai/"
+      },
+      {
+       "t": "ChatGPT",
+       "u": "https://chatgpt.com/"
+      },
+      {
+       "t": "Perplexity",
+       "u": "https://www.perplexity.ai/"
+      },
+      {
+       "t": "DeepL 翻譯",
+       "u": "https://www.deepl.com/translator"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "name": "效率工具",
+   "desc": "PDF、文件、設計與繪圖",
+   "groups": [
+    {
+     "name": "PDF 與文件",
+     "items": [
+      {
+       "t": "iLovePDF",
+       "u": "https://www.ilovepdf.com/"
+      },
+      {
+       "t": "Overleaf (LaTeX)",
+       "u": "https://www.overleaf.com/"
+      }
+     ]
+    },
+    {
+     "name": "設計與繪圖",
+     "items": [
+      {
+       "t": "Canva",
+       "u": "https://www.canva.com/"
+      },
+      {
+       "t": "Excalidraw",
+       "u": "https://excalidraw.com/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "career",
+   "name": "職涯",
+   "desc": "實習平台、金融求職與求職文件",
+   "groups": [
+    {
+     "name": "實習平台",
+     "items": [
+      {
+       "t": "台大學生職涯發展中心",
+       "u": "https://career.ntu.edu.tw/student/NTUIP/catalog"
+      },
+      {
+       "t": "台大引路人",
+       "u": "https://ntucace.ntu.edu.tw/"
+      },
+      {
+       "t": "台大國際引路人",
+       "u": "https://oiainternship.ntu.edu.tw/"
+      },
+      {
+       "t": "104 找實習",
+       "u": "https://go.104.com.tw/expats/?utm_source=104&utm_medium=cweb_popup"
+      },
+      {
+       "t": "實習通",
+       "u": "https://internx.me/zh-tw/dashboard/activities"
+      },
+      {
+       "t": "cake 找實習",
+       "u": "https://www.cake.me/campaigns/MA-Program?ref=ads_facebook_TW_BD_Traffic_2C_Young_Talent_Program&utm_source=facebook&utm_medium=paid&utm_campaign=TW_BD_Traffic_2C_Young_Talent_Program&utm_cotent&hsa_acc=369372362150480&hsa_cam=120238764107380714&hsa_grp=120238992830410714&hsa_ad=120238992830420714&hsa_src=fb&hsa_net=facebook&hsa_ver=3&fbclid=IwdGRleAPjyuZleHRuA2FlbQEwAGFkaWQBqyy7OX_COnNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR5xDpgZV8eE8ZzwsuPBiHPRpy1eLMJ7ZqzOJ-p_GASEQ9Sh8OoO1_yXnqCMgA_aem_7-hiiVwZ_iJa3WX21vMX-Q&utm_id=120238764107380714&utm_content=120238992830420714&utm_term=120238992830410714"
+      },
+      {
+       "t": "WayUp",
+       "u": "https://www.wayup.com/"
+      },
+      {
+       "t": "michaelpage",
+       "u": "https://www.michaelpage.com.tw/"
+      },
+      {
+       "t": "GOOGLE internships",
+       "u": "https://www.google.com/about/careers/applications/buildyourfuture/internships"
+      },
+      {
+       "t": "英國免費線上實習，2026暑假",
+       "u": "https://www.brightnetwork.co.uk/dashboard/"
+      },
+      {
+       "t": "國外實習資源文章",
+       "u": "https://www.cw.com.tw/article/5083621"
+      },
+      {
+       "t": "台大海外實習",
+       "u": "https://internshipabroad.ntu.edu.tw/"
+      },
+      {
+       "t": "LinkedIn Jobs",
+       "u": "https://www.linkedin.com/jobs/"
+      },
+      {
+       "t": "Yourator 新創職缺",
+       "u": "https://www.yourator.co/"
+      },
+      {
+       "t": "104 人力銀行",
+       "u": "https://www.104.com.tw/"
+      },
+      {
+       "t": "Glassdoor 公司評價",
+       "u": "https://www.glassdoor.com/"
+      }
+     ]
+    },
+    {
+     "name": "金融求職",
+     "items": [
+      {
+       "t": "JP Morgan event",
+       "u": "https://www.jpmorganchase.com/careers/events"
+      },
+      {
+       "t": "Goldman Sachs event",
+       "u": "https://www.goldmansachs.com/careers/students/programs-and-internships/americas/possibilities-series"
+      },
+      {
+       "t": "Morgan Stanley event",
+       "u": "https://www.morganstanley.com/careers/students-graduates/events"
+      },
+      {
+       "t": "offer幫 留學生金融相關求職",
+       "u": "https://offerbang.io/course?wpm=2.6.164.2"
+      },
+      {
+       "t": "全明星导师公开课",
+       "u": "https://offerbang.io/webinar"
+      },
+      {
+       "t": "Mergers & Inquisitions",
+       "u": "https://mergersandinquisitions.com/"
+      }
+     ]
+    },
+    {
+     "name": "求職文件",
+     "items": [
+      {
+       "t": "CV模板",
+       "u": "https://www.overleaf.com/project/68c84e4c565688d02fea0500"
+      },
+      {
+       "t": "數字推理測驗練習",
+       "u": "https://www.numericalreasoningtest.org/"
+      }
+     ]
+    },
+    {
+     "name": "其他",
+     "items": [
+      {
+       "t": "挪威郵輪公司",
+       "u": "https://rclctrac.com/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abroad",
+   "name": "國外",
+   "desc": "交換、獎學金、國際活動與志工",
+   "groups": [
+    {
+     "name": "交換與留學",
+     "items": [
+      {
+       "t": "柏克萊交換攻略",
+       "u": "https://itsirenec.medium.com/%E4%BA%A4%E6%8F%9B%E7%94%9F%E5%AD%98%E6%94%BB%E7%95%A5-%E5%8A%A0%E5%B7%9E%E5%A4%A7%E5%AD%B8%E6%9F%8F%E5%85%8B%E8%90%8A%E5%88%86%E6%A0%A1-uc-berkeley-%E7%94%9F%E6%B4%BB%E7%AF%87-%E4%B8%8A-f64048167285"
+      },
+      {
+       "t": "台灣國際教育交流協會 CIEE",
+       "u": "https://www.councilexchanges.org.tw/"
+      },
+      {
+       "t": "The grad cafe",
+       "u": "https://www.thegradcafe.com/"
+      },
+      {
+       "t": "留學生租房網站",
+       "u": "https://studentliving.com.tw/"
+      },
+      {
+       "t": "台大留學展 (交換心得)",
+       "u": "https://studyabroadexpo.ntu.edu.tw/"
+      },
+      {
+       "t": "OIA 交換學校列表",
+       "u": "https://oia.ntu.edu.tw/outgoing/school.list"
+      },
+      {
+       "t": "OIA 歷年錄取分數",
+       "u": "https://oiasystem.ntu.edu.tw/OutboundExchange/default/statisticpreview/admission.score.statistic"
+      },
+      {
+       "t": "社科院姊妹校",
+       "u": "https://coss.ntu.edu.tw/sister_schools.html"
+      },
+      {
+       "t": "QS 世界大學排名 (千目)",
+       "u": "http://www.qianmu.org/ranking/1528.htm"
+      },
+      {
+       "t": "教育部留學資訊網",
+       "u": "https://www.studyabroad.moe.gov.tw/"
+      },
+      {
+       "t": "Fulbright 學術交流基金會",
+       "u": "https://www.fulbright.org.tw/"
+      }
+     ]
+    },
+    {
+     "name": "獎學金",
+     "items": [
+      {
+       "t": "台大國際交換學生獎學金",
+       "u": "https://studyabroad.ntu.edu.tw/exchange-student/scholarships/"
+      },
+      {
+       "t": "Chevening 英國政府獎學金申請須知",
+       "u": "https://www.gov.uk/government/news/564003.zh-tw"
+      },
+      {
+       "t": "ALLEX留美獎學金",
+       "u": "https://www.allex.org/cn/scholarships-for-teaching-chinese"
+      },
+      {
+       "t": "哈佛獎學金",
+       "u": "https://www.instagram.com/reel/DJjclk3JsBN/"
+      }
+     ]
+    },
+    {
+     "name": "國際活動與計畫",
+     "items": [
+      {
+       "t": "Opportunities Corners (國際免費活動)",
+       "u": "https://opportunitiescorners.com/",
+       "pin": 1
+      },
+      {
+       "t": "scholarship corners (國際免費活動)",
+       "u": "https://scholarshipscorner.website/"
+      },
+      {
+       "t": "Opportunities for youth",
+       "u": "https://opportunitiesforyouth.org/"
+      },
+      {
+       "t": "國際學生領導組織 AIESEC",
+       "u": "https://aiesec.org/"
+      },
+      {
+       "t": "全球集思論壇 GIS",
+       "u": "https://gis-taiwan.ntu.edu.tw/"
+      },
+      {
+       "t": "X Talent 產業國際人才計畫",
+       "u": "https://xtalent.stpi.narl.org.tw/index"
+      },
+      {
+       "t": "青年百億海外圓夢計畫",
+       "u": "https://twpathfinder.org/register"
+      },
+      {
+       "t": "Skyline 國際活動探索",
+       "u": "https://skyline.tw/"
+      },
+      {
+       "t": "教育部NGO網站",
+       "u": "https://taiwanngo.tw/"
+      }
+     ]
+    },
+    {
+     "name": "國際志工與打工換宿",
+     "items": [
+      {
+       "t": "vya國際願景青年志工計畫",
+       "u": "https://www.vya.org.tw/Page/Home/Index.aspx"
+      },
+      {
+       "t": "聯合國志工",
+       "u": "https://app.unv.org/opportunities?type=online&sortField=duration&sortOrder=1"
+      },
+      {
+       "t": "國際志工平台",
+       "u": "https://www.idealist.org/en/volunteer"
+      },
+      {
+       "t": "愛爾蘭打工換宿",
+       "u": "https://www.ioutback.com/blog/%E6%84%9B%E7%88%BE%E8%98%AD%E6%89%93%E5%B7%A5%E5%BA%A6%E5%81%87%E7%94%B3%E8%AB%8B%E8%A9%B3%E7%B4%B0%E6%AD%A5%E9%A9%9F%E6%95%99%E5%AD%B8"
+      },
+      {
+       "t": "美國打工換宿計畫",
+       "u": "https://www.councilexchanges.org.tw/public/web_page.aspx?id=1310"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tutor",
+   "name": "家教",
+   "desc": "學測、分科、高中與國中講義",
+   "groups": [
+    {
+     "name": "學測",
+     "items": [
+      {
+       "t": "高中國文學習網 (國寫資訊完整)",
+       "u": "https://cerclearning.tp.edu.tw/subject"
+      },
+      {
+       "t": "[英單複習] 專攻字尾大整理",
+       "u": "https://drive.google.com/file/d/1YEbTxFxjiqtQxaPYzl49OU5pcHEU-GSF/view"
+      },
+      {
+       "t": "高中英文文法、助動詞複習講義",
+       "u": "https://drive.google.com/drive/folders/15rSinrB5N7-hg7rORZ2vRjAwuUrD50jW?usp=sharing"
+      },
+      {
+       "t": "妙妙卷 1~8回",
+       "u": "https://drive.google.com/drive/folders/1rtRyKoYDtp1drj5qkS3yD_uRjR9BsaT2?usp=drive_link"
+      },
+      {
+       "t": "學測模擬考題網站",
+       "u": "https://wp.cjhs.kh.edu.tw/PhysicsElearning/"
+      },
+      {
+       "t": "學測指考考古題彙整檔案",
+       "u": "https://drive.google.com/drive/folders/1QbMCVkfEqG_BtPQMaphHZB5-2BiGTRhF?usp=drive_link"
+      },
+      {
+       "t": "怎麼考系列檔案 (來源 : maslu數學)",
+       "u": "https://drive.google.com/drive/folders/1q2RLny1qhu9Ij-bxE8xAgEZ7-3tfCvVS?usp=drive_link"
+      },
+      {
+       "t": "數A模考重點大全",
+       "u": "https://drive.google.com/file/d/1iM59Kpbg8c10e2LgTWpuzJNk4YSNL4S4/view"
+      },
+      {
+       "t": "學測物理模考重點大全",
+       "u": "https://drive.google.com/file/d/1XjRWoc9fa6gfXE4zTxQK7r1IaFtNJB_R/view"
+      },
+      {
+       "t": "學測化學模考重點大全",
+       "u": "https://drive.google.com/file/d/1XWWbG4ZbA8D2qwj5xTBuQPy9lfpkjTLy/view"
+      },
+      {
+       "t": "學測生物模考重點大全",
+       "u": "https://drive.google.com/file/d/1LiguWV4qeBV6ecXhZXw9kQz65NxrzZI_/view"
+      },
+      {
+       "t": "學測地科模考重點大全",
+       "u": "https://drive.google.com/file/d/1W6Gj9oNVfUDy_6tmEHlKVgR4y8L9ArC4/view"
+      },
+      {
+       "t": "學測分科考古不求人",
+       "u": "https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vThXok4EU_q47B6Wzq_4yzNzYROx008g-JEDHI6achQvv_UurhwFO1ACwQTzrF9bHZ_7GY83IaaewGB/pubhtml"
+      },
+      {
+       "t": "申請入學面試全攻略",
+       "u": "https://drive.google.com/file/d/1MSACP00NLFdm9bzH42ae3ejxZebQj3Qa/view?usp=sharing"
+      }
+     ]
+    },
+    {
+     "name": "分科",
+     "items": [
+      {
+       "t": "高中選修物理公式",
+       "u": "https://drive.google.com/file/d/1nFmqwVbn1TWr9RxnKJ_EbCrRb2xhPnsF/view"
+      },
+      {
+       "t": "高中物理考點大全",
+       "u": "https://drive.google.com/file/d/1qEtDOw_LKiuqRWPmlFvx154_3h21G_Q2/view"
+      },
+      {
+       "t": "高中化學考點大全",
+       "u": "https://drive.google.com/file/d/1RVhQvJYa46fJ-DHvdOJMFs-oysQC4eLU/view"
+      },
+      {
+       "t": "龍騰高中生物super講義",
+       "u": "https://drive.google.com/drive/folders/1HnxRr2nln4wAR_s9P1A1PE07kGETfUnw?usp=sharing"
+      },
+      {
+       "t": "生物--遺傳學內容",
+       "u": "https://drive.google.com/file/d/1qPuFgdVznxm8clgen9813EYHNE01dRHF/view?usp=sharing"
+      },
+      {
+       "t": "生物--維持生命現象與能量內容",
+       "u": "https://drive.google.com/file/d/1ZM4CKfR8rfnFFED1ibEHyrWsifThEMIP/view?usp=sharing"
+      },
+      {
+       "t": "91~111 指考分科考古題",
+       "u": "https://drive.google.com/drive/folders/1KTqvnHnECZr-ozbVwuW3DwOT6N5MMPWN?usp=drive_link"
+      }
+     ]
+    },
+    {
+     "name": "高中講義",
+     "items": [
+      {
+       "t": "數學學習網(有國小、國中、高中段考資源整理)",
+       "u": "http://www.mathland.idv.tw/"
+      },
+      {
+       "t": "建中學資數學講義",
+       "u": "https://drive.google.com/drive/folders/1fDhf12pDVC8ZksKZKLYT71vazLBVNHqu?usp=sharing"
+      },
+      {
+       "t": "Q仔老師數學講義",
+       "u": "https://drive.google.com/drive/folders/10fYLmNFw1tEEPEjS56zIyb8Layo4gf18?usp=sharing"
+      },
+      {
+       "t": "寫給高中生的微積分入門講義",
+       "u": "https://drive.google.com/file/d/1gBM5qknFFxfuhoYwdVuLk9JIsHr2t07D/view?usp=sharing"
+      },
+      {
+       "t": "武陵物理講義及解答 (自用)",
+       "u": "https://drive.google.com/drive/folders/1HNlNPPU2ghrGBeNTTAzaTey4psyy3oiH?usp=drive_link"
+      },
+      {
+       "t": "地科互動式講義全套資源",
+       "u": "https://drive.google.com/drive/folders/16zQVf0dD8VpyUXNe_-tIPTelkKPNk94d?usp=drive_link"
+      },
+      {
+       "t": "哈特利高中數學資源網",
+       "u": "http://w2.smsh.ntpc.edu.tw/~hmath/"
+      },
+      {
+       "t": "高中物理線上學習網",
+       "u": "https://sites.google.com/site/phyelearning/home?authuser=0"
+      },
+      {
+       "t": "高中化學講義",
+       "u": "https://www.hwhs.tc.edu.tw/ischool/publish_page/27/?cid=4348"
+      },
+      {
+       "t": "國高中地科網",
+       "u": "https://skgsh-earth.blogspot.com/"
+      },
+      {
+       "t": "高中理科、數學資源",
+       "u": "https://cklight.blogspot.com/2023/04/blog-post.html"
+      },
+      {
+       "t": "邱博文物理學習資料 (實驗、30年聯考、學習地圖)",
+       "u": "https://drive.google.com/drive/folders/1--y7v-i3NdXTGO7Rx4oBFftcwHHqqPHS?usp=drive_link"
+      },
+      {
+       "t": "二階參考資料大全 (自用)",
+       "u": "https://drive.google.com/drive/folders/1-QIE6nPOVMK9VA1bjCV_wvDw9KZATPIu?usp=drive_link"
+      },
+      {
+       "t": "國際思維運算大賽考古題",
+       "u": "https://drive.google.com/drive/folders/1cJ66-R5_CqKX8bBSCHVYUGTxkj_xiWq_?usp=drive_link"
+      },
+      {
+       "t": "高三攻略網",
+       "u": "https://beatorisu.neocities.org/%E9%AB%98%E4%B8%89/gsat"
+      }
+     ]
+    },
+    {
+     "name": "國中以下",
+     "items": [
+      {
+       "t": "金安數位學習平台",
+       "u": "https://e-learning.king-an.com.tw/ebook/ebook_list"
+      },
+      {
+       "t": "國中理化整理網站",
+       "u": "https://www.phyworld.idv.tw/Nature/Jun_2/index.html"
+      },
+      {
+       "t": "國中理科整理網站",
+       "u": "https://www.phyworld.idv.tw/"
+      },
+      {
+       "t": "國中理化複習講義 (108頁)",
+       "u": "https://drive.google.com/file/d/1hyLzbaV7a7AOO-WL53E_c01Ta5v3_oDT/view?usp=sharing"
+      },
+      {
+       "t": "Cool english 英文學習網",
+       "u": "https://www.coolenglish.edu.tw/"
+      }
+     ]
+    },
+    {
+     "name": "平台與題庫",
+     "items": [
+      {
+       "t": "家教網彙整",
+       "u": "https://tw.my-best.com/117140"
+      },
+      {
+       "t": "均一教育平台",
+       "u": "https://www.junyiacademy.org/"
+      },
+      {
+       "t": "國中國小題庫網(備份)",
+       "u": "https://www.tcool.cc/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "life",
+   "name": "生活",
+   "desc": "美食、住宿、旅遊、活動與優惠",
+   "groups": [
+    {
+     "name": "美食",
+     "items": [
+      {
+       "t": "台大附近美食評比",
+       "u": "https://drive.google.com/file/d/1CyYGof_PJLMf2HOYrDrGyZdu_uCYf_A7/view?usp=sharing"
+      },
+      {
+       "t": "台大周邊一些吃的",
+       "u": "https://www.google.com/maps/@/data=!3m1!4b1!4m2!11m1!2svZCkIPLyZqX2WypM-QrujZYwtUA8ig?g_ep=CAISEjI1LjIyLjAuNzYzNTE5NzAyMBgAIJjQAypiLDk0MjY3MzIyOTQyNzUzMDYsOTQyMjQ4MjUsOTQyMjcyNDcsOTQyMjcyNDgsOTQyMzExODgsNDcwNzE3MDQsNDcwNjk1MDgsOTQyMTg2NDEsOTQyMDMwMTksNDcwODQzMDRCAlRX"
+      },
+      {
+       "t": "台大美食地圖",
+       "u": "https://maps.app.goo.gl/MvYsQ1uDyr4iScX38?g_st=i"
+      },
+      {
+       "t": "夢幻雞白湯之旅",
+       "u": "https://docs.google.com/spreadsheets/d/14uO8AaqHHQaR3S7Xl3EPXSWO-r2ixcMP-pv1UkDKucc/edit?gid=1457298828#gid=1457298828"
+      }
+     ]
+    },
+    {
+     "name": "住宿",
+     "items": [
+      {
+       "t": "台大生活便利通",
+       "u": "https://life.ntu.edu.tw/zh_tw/Dining/Drunken_Moon_Lake"
+      },
+      {
+       "t": "太子學社介紹",
+       "u": "https://ntudorm.prince.com.tw/Introduction_List.aspx?MessageNo=00000005&MessageType=03"
+      },
+      {
+       "t": "臺大學生住宿服務處",
+       "u": "https://osa_dorm.ntu.edu.tw/UniversityNewstudents"
+      },
+      {
+       "t": "台大宿舍規定",
+       "u": "https://osa_dorm.ntu.edu.tw/cm/paragraph_file/1/27/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8%E5%AD%B8%E7%94%9F%E5%AE%BF%E8%88%8D%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%951140207%E7%99%BC%E5%B8%83.pdf"
+      }
+     ]
+    },
+    {
+     "name": "旅遊",
+     "items": [
+      {
+       "t": "樂吃夠 (日本旅遊資訊網站)",
+       "u": "https://osaka.letsgojp.com/"
+      },
+      {
+       "t": "Layla ai (旅遊規劃)",
+       "u": "https://layla.ai/zh"
+      },
+      {
+       "t": "google flight",
+       "u": "https://www.google.com/travel/flights?gl=TW&hl=en"
+      },
+      {
+       "t": "台灣航空福利社",
+       "u": "https://www.facebook.com/TaiwanAirTkt"
+      },
+      {
+       "t": "台灣清艙機票福利社",
+       "u": "https://www.facebook.com/TWNCHEAPG9/"
+      },
+      {
+       "t": "便宜機票訂法",
+       "u": "https://www.instagram.com/reel/DJbZ8DvTgbO/"
+      },
+      {
+       "t": "登機流程教學",
+       "u": "https://www.instagram.com/reel/DKeYpGwPXfN/"
+      },
+      {
+       "t": "雅高高卡 (Accor)",
+       "u": "https://all.accor.com/a/en.html"
+      },
+      {
+       "t": "Skyscanner",
+       "u": "https://www.skyscanner.com.tw/"
+      },
+      {
+       "t": "Klook",
+       "u": "https://www.klook.com/zh-TW/"
+      }
+     ]
+    },
+    {
+     "name": "活動與競賽",
+     "items": [
+      {
+       "t": "ACCUPASS 活動網站",
+       "u": "https://www.accupass.com/?area=north"
+      },
+      {
+       "t": "Event Go 活動平台",
+       "u": "https://eventgo.bnextmedia.com.tw/event/org/other"
+      },
+      {
+       "t": "獎金獵人競賽網站",
+       "u": "https://bhuntr.com/en"
+      },
+      {
+       "t": "點子秀競賽網站",
+       "u": "https://news.idea-show.com/"
+      },
+      {
+       "t": "BeClass活動網站",
+       "u": "https://www.beclass.com/rid=294ff356805e6e8d8dcc"
+      },
+      {
+       "t": "Skyline 雲端學院",
+       "u": "https://academy.skyline.tw/"
+      },
+      {
+       "t": "市調活動資訊網",
+       "u": "https://www.portmento.com.tw/outside/index.php",
+       "pin": 1
+      }
+     ]
+    },
+    {
+     "name": "優惠",
+     "items": [
+      {
+       "t": "PTT 省錢版",
+       "u": "https://www.ptt.cc/bbs/Lifeismoney/index.html",
+       "pin": 1
+      },
+      {
+       "t": "大學生訂閱串流優惠",
+       "u": "https://jcshawn.com/rescoures-discount-of-university/#Youtube_Premium_%E5%AD%B8%E7%94%9F%E6%96%B9%E6%A1%88"
+      },
+      {
+       "t": "80+ Best Student Discounts to Use in College",
+       "u": "https://www.collegedata.com/resources/study-break/best-student-discounts-to-use-in-college"
+      },
+      {
+       "t": "限時免費app情報",
+       "u": "https://www.newmobilelife.com/category/apps-%e6%83%85%e5%a0%b1/%e9%99%90%e6%99%82%e5%85%8d%e8%b2%bb%e6%83%85%e5%a0%b1/"
+      },
+      {
+       "t": "出清台大 (FB社團)",
+       "u": "https://www.facebook.com/groups/1219393348937222/?sorting_setting=CHRONOLOGICAL_LISTINGS"
+      }
+     ]
+    },
+    {
+     "name": "社群與其他",
+     "items": [
+      {
+       "t": "巴哈姆特",
+       "u": "https://home.gamer.com.tw/bookmark.php?owner=clu7001"
+      },
+      {
+       "t": "Facebook",
+       "u": "https://www.facebook.com/"
+      },
+      {
+       "t": "Threads",
+       "u": "https://www.threads.com/@kaiser.en?hl=zh-tw"
+      },
+      {
+       "t": "駝背矯正",
+       "u": "https://www.facebook.com/share/1Ge8r9N17S/?mibextid=wwXIfr"
+      }
+     ]
+    },
+    {
+     "name": "交通與天氣",
+     "items": [
+      {
+       "t": "台灣高鐵",
+       "u": "https://www.thsrc.com.tw/"
+      },
+      {
+       "t": "中央氣象署",
+       "u": "https://www.cwa.gov.tw/"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-12T16:45:44.020Z"
+}
