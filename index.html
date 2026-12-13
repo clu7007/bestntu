@@ -153,6 +153,13 @@ label.f select{height:32px;padding:0 8px;border-radius:8px;border:.5px solid var
 .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px}
 .lk{position:relative;display:flex;align-items:center;gap:12px;min-height:62px;padding:12px 40px 12px 14px;border-radius:var(--radius-lg);background:var(--surface);transition:transform 220ms var(--spring),background-color 160ms}
 .lk:hover{background:var(--surface-2)}
+.lk a{-webkit-touch-callout:none}
+@media(hover:none){.lk{-webkit-user-select:none;user-select:none}}
+.lk.pressing{transform:scale(.97);background:var(--surface-2)}
+.tip{position:fixed;z-index:60;left:0;top:0;max-width:360px;padding:9px 12px;border-radius:11px;background:var(--surface-2);border:.5px solid var(--sep-strong);box-shadow:var(--shadow-pop);color:var(--text);font-size:12.5px;line-height:1.55;pointer-events:none;opacity:0;transform:translateY(-3px) scale(.98);transition:opacity 140ms,transform 220ms var(--spring);visibility:hidden}
+.tip.up{transform:translateY(3px) scale(.98)}
+.tip.on{opacity:1;transform:none;visibility:visible}
+.tip.off{transition:opacity 160ms,visibility 0s 160ms}
 .lk:active{transform:scale(.98)}
 .lk>a{position:absolute;inset:0;z-index:1;border-radius:inherit}
 .lk.new{box-shadow:0 0 0 2px var(--accent)}
@@ -218,6 +225,8 @@ dialog form{padding:22px;display:grid;gap:14px}
 label.f{display:grid;gap:5px;font-size:12px;font-weight:500;color:var(--text-2)}
 label.f input{height:32px;padding:0 10px;border-radius:8px;border:.5px solid var(--sep-strong);background:var(--hover);outline:none;font-size:16px}
 label.f input:focus{border-color:var(--accent)}
+label.f textarea{padding:7px 10px;border-radius:8px;border:.5px solid var(--sep-strong);background:var(--hover);outline:none;font:inherit;font-size:15px;line-height:1.45;color:var(--text);resize:vertical}
+label.f textarea:focus{border-color:var(--accent)}
 .sheet-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
 .scrim{position:fixed;inset:0;z-index:29;background:var(--scrim)}
 
@@ -275,6 +284,7 @@ label.f input:focus{border-color:var(--accent)}
 </div>
 <div class="scrim" id="scrim" hidden></div>
 <div class="toasts" id="toasts"></div>
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
 
 <dialog id="item">
   <form method="dialog">
@@ -282,6 +292,7 @@ label.f input:focus{border-color:var(--accent)}
     <label class="f">網址<input id="iU" type="url" placeholder="https://" autocomplete="off"></label>
     <p class="warn" id="iWarn" hidden></p>
     <label class="f">標題<input id="iT" placeholder="標題" autocomplete="off"></label>
+    <label class="f">介紹（滑鼠移到卡片上時顯示）<textarea id="iD" rows="2" placeholder="這個網站可以做什麼"></textarea></label>
     <label class="f">備註（選填，會顯示在網域前面，也能被搜尋）<input id="iN" placeholder="例如：每週一更新、需要台大帳號" autocomplete="off"></label>
     <div class="two">
       <label class="f">分類<select id="iCat"></select></label>
@@ -317,7 +328,7 @@ const ICON={all:svg('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13"
 const GRIP='<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
 
-let privLoaded=false,serverSave=false,authed=false,data={categories:[]},view='all',type='all',q='',editing=store.get('ntu-edit',false),fresh=new Set();
+let ver={data:'',priv:''},privLoaded=false,serverSave=false,authed=false,data={categories:[]},view='all',type='all',q='',editing=store.get('ntu-edit',false),fresh=new Set();
 let local=store.get('ntu-stars',{});
 const undo=[],redo=[],iconVer={};
 
@@ -334,7 +345,7 @@ const norm=s=>s.toLowerCase();
 const flat=()=>data.categories.flatMap((c,ci)=>c.groups.flatMap((g,gi)=>g.items.map((it,ii)=>({...it,ci,gi,ii,h:host(it.u),k:kind(it.u),g:g.name,cn:c.name,c:c.id}))));
 const pub=()=>({...data,categories:data.categories.filter(c=>!c.priv)});
 const privDoc=()=>({categories:data.categories.filter(c=>c.priv).map(({priv,...c})=>c)});
-const match=it=>(type==='all'||it.k===type)&&(!q||norm(it.t+' '+it.h+' '+it.g+' '+it.cn+' '+(it.n||'')).includes(q));
+const match=it=>(type==='all'||it.k===type)&&(!q||norm(it.t+' '+it.h+' '+it.g+' '+it.cn+' '+(it.n||'')+' '+(it.d||'')).includes(q));
 const findUrl=u=>flat().find(x=>urlKey(x.u)===urlKey(u));
 const hasAuth=()=>authed||!!store.get('ntu-key','');
 const authHdr=()=>{const k=store.get('ntu-key','');return k?{Authorization:'Bearer '+k}:{}};
@@ -372,14 +383,17 @@ function render(){
   $('#stats').innerHTML=stats.map(([v,l])=>`<div class="stat"><span class="stat-v">${v}</span><span class="stat-l">${l}</span></div>`).join('');
   $('#editHint').hidden=!editing;
 
-  let html='';
+  let html='',pinHtml='';
   if(!q&&view==='all'&&!editing){
     const p=items.filter(it=>isPin(it)&&match(it));
-    if(p.length)html+=`<h2 class="section-h">常用<small>${p.length}</small></h2><div class="card-grid" style="margin-top:14px">${p.map(card).join('')}</div>`;
+    if(p.length)pinHtml=`<h2 class="section-h">常用<small>${p.length}</small></h2><div class="card-grid" style="margin-top:14px">${p.map(card).join('')}</div>`;
   }
+  // 自己的網站（私人分類）永遠排最前面，常用接在後面
+  const flushPins=()=>{html+=pinHtml;pinHtml=''};
   const plain=!q&&type==='all'&&view!=='pinned';
   const N=data.categories.length;
   data.categories.forEach((cat,ci)=>{
+    if(!cat.priv)flushPins();
     if(!q&&view!=='all'&&view!=='pinned'&&cat.id!==view)return;
     const gs=cat.groups.map((g,gi)=>({g,gi,list:items.filter(it=>it.ci===ci&&it.gi===gi&&match(it)&&(view!=='pinned'||q||isPin(it)))})).filter(x=>x.list.length||(editing&&plain));
     if(!gs.length&&!(editing&&plain))return;
@@ -395,6 +409,7 @@ function render(){
         return `<div class="grp" data-gi="${gi}"><div class="list-group"><span${ce('gn')}>${esc(g.name)}</span><span>${list.length}</span><span class="sp"></span>${gTools}</div><div class="card-grid" data-ci="${ci}" data-gi="${gi}">${list.map(card).join('')}${editing&&plain?`<label class="addc"><span class="ico">+</span><input class="addurl" data-ci="${ci}" data-gi="${gi}" placeholder="貼上網址" aria-label="在 ${esc(g.name)} 新增網址"></label>`:''}</div></div>`}).join('')+
       `${editing&&plain?`<div class="addg"><input class="addgrp" data-ci="${ci}" placeholder="新增小分類，按 Enter" aria-label="在 ${esc(cat.name)} 新增小分類"></div>`:''}</section>`;
   });
+  flushPins();
   $('#main').innerHTML=html||`<div class="empty"><p>${q?`沒有符合「${esc(q)}」的資源，試試英文名稱或網域。`:view==='pinned'?'還沒有常用。把滑鼠移到連結上，按右上角的星號加入。':'沒有符合的資源。'}</p></div>`;
 }
 
@@ -421,9 +436,10 @@ function step(from,to,msg){if(!from.length)return;to.push(JSON.stringify(data));
 async function saveServer(msg){
   if(!hasAuth()){openSettings();toast('請先輸入編輯密碼，這台裝置之後就不用再輸入','err');return}
   try{
-    const put=(path,doc)=>fetch(path,{method:'PUT',headers:{'Content-Type':'application/json',...authHdr()},body:JSON.stringify(doc)});
-    const rs=[await put('api/data',pub())];
-    if(privLoaded)rs.push(await put('api/private',privDoc()));
+    const put=async(path,doc,k)=>{const r=await fetch(path,{method:'PUT',headers:{'Content-Type':'application/json','X-Base-Version':ver[k],...authHdr()},body:JSON.stringify(doc)});if(r.ok)ver[k]=(await r.clone().json()).version;return r};
+    const rs=[await put('api/data',pub(),'data')];
+    if(privLoaded&&rs[0].ok)rs.push(await put('api/private',privDoc(),'priv'));
+    if(rs.some(r=>r.status===409)){await reloadLatest();return}
     if(rs.some(r=>r.status===401||r.status===429)){authed=false;store.set('ntu-key','');openSettings();toast(rs.some(r=>r.status===429)?'嘗試太多次，請 15 分鐘後再試':'編輯密碼錯誤，請重新輸入','err');return}
     authed=true;
     const bad=rs.find(r=>!r.ok);if(bad)throw new Error((await bad.json().catch(()=>({}))).error||bad.status);
@@ -456,7 +472,10 @@ async function enrich(urls){
     const m=await fetchMeta(u);if(!m)continue;
     if(m.icon&&m.host)iconVer[m.host]=Date.now();
     const it=flat().find(x=>x.u===u);
-    if(it&&m.title&&it.t===guessTitle(u)){const t=cleanTitle(m.title);data.categories[it.ci].groups[it.gi].items[it.ii].t=t;persist(`已抓到標題「${t}」`)}
+    const src=it&&data.categories[it.ci].groups[it.gi].items[it.ii];
+    if(src&&m.desc&&!src.d)src.d=m.desc;
+    if(src&&m.title&&it.t===guessTitle(u)){const t=cleanTitle(m.title);src.t=t;persist(`已抓到標題「${t}」`)}
+    else if(src&&src.d===m.desc&&m.desc)persist('已抓到網站介紹')
     else render();
   }
 }
@@ -480,15 +499,15 @@ function fillGroups(ci,sel){
 }
 function openItem(pos,url){
   sheet=pos;
-  const it=pos.isNew?{t:'',u:url||'',n:''}:data.categories[pos.ci].groups[pos.gi].items[pos.ii];
+  const it=pos.isNew?{t:'',u:url||'',n:'',d:''}:data.categories[pos.ci].groups[pos.gi].items[pos.ii];
   const ci=pos.isNew?Math.max(0,data.categories.findIndex(c=>c.id===view)):pos.ci;
   $('#iTitle').textContent=pos.isNew?'新增連結':'編輯連結';
-  $('#iT').value=it.t;$('#iU').value=it.u;$('#iN').value=it.n||'';$('#iPin').checked=!!it.pin;$('#iNewGrp').value='';
+  $('#iT').value=it.t;$('#iU').value=it.u;$('#iN').value=it.n||'';$('#iD').value=it.d||'';$('#iPin').checked=!!it.pin;$('#iNewGrp').value='';
   $('#iCat').innerHTML=data.categories.map((c,i)=>`<option value="${i}"${i===ci?' selected':''}>${esc(c.name)}</option>`).join('');
   fillGroups(ci,pos.isNew?0:pos.gi);
   $('#iDel').hidden=!!pos.isNew;$('#iWarn').hidden=true;
   $('#item').showModal();
-  if(pos.isNew&&url){$('#iT').placeholder='抓取標題中…';fetchMeta(url).then(m=>{$('#iT').placeholder='標題';if(m&&m.title&&!$('#iT').value)$('#iT').value=cleanTitle(m.title);if(m&&m.icon)iconVer[m.host]=Date.now();if(!$('#iT').value)$('#iT').value=guessTitle(url)});$('#iT').focus()}
+  if(pos.isNew&&url){$('#iT').placeholder='抓取標題中…';fetchMeta(url).then(m=>{$('#iT').placeholder='標題';if(m&&m.title&&!$('#iT').value)$('#iT').value=cleanTitle(m.title);if(m&&m.desc&&!$('#iD').value)$('#iD').value=m.desc;if(m&&m.icon)iconVer[m.host]=Date.now();if(!$('#iT').value)$('#iT').value=guessTitle(url)});$('#iT').focus()}
   else $('#iT').focus();
   checkUrl();
 }
@@ -503,7 +522,7 @@ function saveItem(){
   if(!/^https?:\/\//i.test(u)){toast('網址要以 http:// 或 https:// 開頭','err');$('#iU').focus();return}
   let ci=+$('#iCat').value,gv=$('#iGrp').value,ng=$('#iNewGrp').value.trim();
   if(gv==='new'&&!ng){toast('請輸入新小分類名稱','err');$('#iNewGrp').focus();return}
-  const it={t,u};if(n)it.n=n;if($('#iPin').checked)it.pin=1;
+  const it={t,u},dd=$('#iD').value.trim();if(dd)it.d=dd;if(n)it.n=n;if($('#iPin').checked)it.pin=1;
   const pos=sheet;
   change(()=>{
     let gi=+gv;if(gv==='new'){data.categories[ci].groups.push({name:ng,items:[]});gi=data.categories[ci].groups.length-1}
@@ -679,6 +698,48 @@ $('#q').addEventListener('keydown',e=>{
 $('#types').innerHTML='<span class="segmented-thumb"></span>'+TYPES.map(([t,n])=>`<button type="button" data-t="${t}">${n}</button>`).join('');
 $('#types').addEventListener('click',e=>{const b=e.target.closest('button');if(b){type=b.dataset.t;render()}});
 
+/* 介紹提示：電腦滑鼠停留、手機長按時短暫顯示，不擋點擊，自動消失 */
+{
+  const tip=$('#tip');let showT,hideT,cur=null,pressT=null,pressed=false,sx=0,sy=0,blockUntil=0;
+  const itemOf=el=>{const p=at(el);return data.categories[p.ci]?.groups[p.gi]?.items[p.ii]};
+  function show(card,ms){
+    const it=itemOf(card);if(!it||!it.d||card.classList.contains('dragging'))return;
+    cur=card;tip.textContent=it.d;tip.classList.remove('off','on','up');
+    const r=card.getBoundingClientRect(),w=Math.min(Math.max(r.width,220),360,innerWidth-16);
+    tip.style.width=w+'px';
+    const hgt=tip.offsetHeight,below=r.bottom+6+hgt<=innerHeight-8;
+    tip.classList.toggle('up',!below);
+    tip.style.left=Math.min(Math.max(8,r.left),innerWidth-w-8)+'px';
+    tip.style.top=(below?r.bottom+6:Math.max(8,r.top-6-hgt))+'px';
+    void tip.offsetWidth;tip.classList.add('on');
+    clearTimeout(hideT);hideT=setTimeout(hide,ms);
+  }
+  function hide(){clearTimeout(showT);clearTimeout(hideT);if(!tip.classList.contains('on'))return;tip.classList.add('off');tip.classList.remove('on');cur=null}
+  // 電腦：停 0.35 秒顯示，移開就消失，最多停留 4 秒
+  $('#main').addEventListener('pointerover',e=>{
+    if(e.pointerType!=='mouse')return;const c=e.target.closest('.lk');if(!c||c===cur)return;
+    hide();clearTimeout(showT);showT=setTimeout(()=>show(c,4000),350);
+  });
+  $('#main').addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.lk');if(c&&!c.contains(e.relatedTarget))hide()});
+  $('#main').addEventListener('focusin',e=>{const c=e.target.closest('.lk');if(c&&e.target.matches(':focus-visible'))show(c,4000)});
+  $('#main').addEventListener('focusout',hide);
+  // 手機：長按 0.45 秒顯示 3 秒；一般點一下照常開網站
+  $('#main').addEventListener('touchstart',e=>{
+    const c=e.target.closest('.lk');hide();if(!c||e.target.closest('.st,.x'))return;
+    const t=e.touches[0];sx=t.clientX;sy=t.clientY;pressed=false;clearTimeout(pressT);
+    pressT=setTimeout(()=>{pressed=true;c.classList.add('pressing');navigator.vibrate?.(8);show(c,3000)},450);
+  },{passive:true});
+  $('#main').addEventListener('touchmove',e=>{const t=e.touches[0];if(Math.abs(t.clientX-sx)+Math.abs(t.clientY-sy)>10)clearTimeout(pressT)},{passive:true});
+  $('#main').addEventListener('touchend',e=>{clearTimeout(pressT);for(const p of document.querySelectorAll('.lk.pressing'))p.classList.remove('pressing');if(pressed){e.preventDefault();pressed=false;blockUntil=Date.now()+700}});
+  $('#main').addEventListener('contextmenu',e=>{if(e.target.closest('.lk')&&matchMedia('(hover:none)').matches)e.preventDefault()});
+  $('#main').addEventListener('click',e=>{if(Date.now()<blockUntil){e.preventDefault();e.stopPropagation()}},true);
+  $('#scroll').addEventListener('scroll',hide,{passive:true});
+  addEventListener('resize',hide);
+  document.addEventListener('dragstart',hide);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+  // 觸控裝置第一次使用時提示一次
+  if(matchMedia('(hover:none)').matches&&!store.get('ntu-tip-hint',false))setTimeout(()=>{toast('長按卡片可以看網站介紹');store.set('ntu-tip-hint',true)},1500);
+}
 /* 載入：本機較新的編輯優先，再載入私人連結 */
 const saved=store.get('ntu-data',null);
 async function loadPrivate(announce){
@@ -687,15 +748,25 @@ async function loadPrivate(announce){
     const r=await fetch('api/private',{headers:authHdr(),cache:'no-store'});
     if(r.status===401||r.status===429){authed=false;store.set('ntu-key','');if(announce)toast(r.status===429?'嘗試太多次，請 15 分鐘後再試':'編輯密碼錯誤','err');return}
     if(!r.ok)return;
-    const doc=await r.json();privLoaded=true;authed=true;
-    data.categories.push(...(doc.categories||[]).map(c=>({...c,priv:true})));
+    const doc=await r.json();ver.priv=doc._version||'';delete doc._version;privLoaded=true;authed=true;
+    data.categories.unshift(...(doc.categories||[]).map(c=>({...c,priv:true})));
     route();if(announce)toast('已載入私人連結');
   }catch(e){}
 }
+// 別的分頁或裝置先存過時，載入最新版本，避免舊資料蓋掉新資料
+async function reloadLatest(){
+  try{
+    const r=await fetch('data.json',{cache:'no-store'});const remote=await r.json();ver.data=r.headers.get('X-Version')||'';
+    const keepView=view;data=remote;privLoaded=false;undo.length=0;redo.length=0;
+    store.set('ntu-data',pub());await loadPrivate(false);view=keepView;render();
+    toast('資料已在別的分頁或裝置更新，已載入最新版本。剛才那一步沒有存，請再做一次','err');
+  }catch(e){toast('讀不到最新資料，請重新整理頁面','err')}
+}
 const info=fetch('api/info',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{serverSave=!!(j&&j.save);authed=!!(j&&j.authed)}).catch(()=>{});
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(remote=>{
-  data=saved&&(saved.updated||'')>(remote.updated||'')?saved:remote;route();
-  info.then(()=>loadPrivate(false));
+fetch('data.json',{cache:'no-store'}).then(async r=>{ver.data=r.headers.get('X-Version')||'';const remote=await r.json();await info;return remote}).then(remote=>{
+  // 由 Mac 提供時以 Mac 上的檔案為準；GitHub Pages 才用這台裝置較新的暫存
+  data=!serverSave&&saved&&(saved.updated||'')>(remote.updated||'')?saved:remote;route();
+  loadPrivate(false);
 }).catch(()=>{if(saved){data=saved;route()}else $('#main').innerHTML='<div class="empty"><p>讀不到 data.json。</p></div>'});
 }
 </script>

@@ -112,6 +112,15 @@ def page_title(doc: str) -> str:
     return ""
 
 
+def page_desc(doc: str) -> str:
+    for pat in (r"<meta[^>]+(?:name|property)=[\"'](?:og:)?description[\"'][^>]*content=[\"']([^\"']{8,})",
+                r"<meta[^>]+content=[\"']([^\"']{8,})[\"'][^>]*(?:name|property)=[\"'](?:og:)?description"):
+        m = re.search(pat, doc, re.I)
+        if m:
+            return re.sub(r"\s+", " ", html.unescape(m.group(1))).strip()[:120]
+    return ""
+
+
 def is_image(path) -> bool:
     out = subprocess.run(["file", "-b", str(path)], capture_output=True, text=True).stdout
     return any(k in out for k in ("PNG", "icon", "GIF", "JPEG", "Web/P"))
@@ -162,13 +171,18 @@ def meta(url: str) -> dict:
         code, final, ctype = curl(url, page)
         doc = decode(page.read_bytes(), ctype) if page.exists() and "html" in (ctype or "html") else ""
     title = page_title(doc) if code.startswith("2") else ""
-    return {"title": title, "icon": fetch_icon(host, final, doc), "host": host}
+    desc = page_desc(doc) if code.startswith("2") else ""
+    return {"title": title, "desc": desc, "icon": fetch_icon(host, final, doc), "host": host}
 
 
 COOKIE = "ntu_auth"
 COOKIE_AGE = 400 * 24 * 3600  # browsers cap cookie lifetime at 400 days
 FAILS: dict = {}  # client ip -> list of failed-login timestamps
 MAX_FAILS, FAIL_WINDOW = 10, 15 * 60
+
+
+def version(path: Path) -> str:
+    return hashlib.sha1(path.read_bytes()).hexdigest()[:16] if path.exists() else "none"
 
 
 def cookie_token() -> str:
@@ -217,8 +231,14 @@ class Handler(SimpleHTTPRequestHandler):
         FAILS.setdefault(self.client_ip(), []).append(time.time())
         return False
 
+    def send_response(self, code, message=None):
+        self.status_code = code
+        super().send_response(code, message)
+
     def end_headers(self):
-        self.send_header("Cache-Control", "no-store" if self.path.startswith(("/data.json", "/api/")) else "public, max-age=300")
+        # Never cache errors: a missing icon that gets fetched later must show up on the next load.
+        no_store = self.path.startswith(("/data.json", "/api/")) or getattr(self, "status_code", 200) >= 400
+        self.send_header("Cache-Control", "no-store" if no_store else "public, max-age=300")
         if self.set_auth_cookie:
             secure = "; Secure" if self.headers.get("X-Forwarded-Proto") == "https" else ""
             self.send_header("Set-Cookie", f"{COOKIE}={cookie_token()}; Max-Age={COOKIE_AGE}; Path=/; HttpOnly; SameSite=Lax{secure}")
@@ -234,6 +254,16 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
+        if path == "/data.json":
+            body = DATA.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("X-Version", version(DATA))
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(body)
+            return
         if path == "/api/info":
             return self.send_json(200, {"save": True, "authed": self.authorized()})
         if path == "/api/meta":
@@ -245,7 +275,7 @@ class Handler(SimpleHTTPRequestHandler):
             if not self.authorized():
                 return self.send_json(429 if self.locked() else 401, {"error": "嘗試太多次，請 15 分鐘後再試" if self.locked() else "編輯密碼錯誤"})
             doc = json.loads(PRIVATE.read_text()) if PRIVATE.exists() else {"categories": []}
-            return self.send_json(200, doc)
+            return self.send_json(200, {**doc, "_version": version(PRIVATE)})
         if path not in ("/", "/index.html"):
             p = Path(path)
             if any(part.startswith(".") for part in p.parts) or p.suffix.lower() not in PUBLIC_SUFFIXES or path.startswith("/backups") or p.name == PRIVATE.name:
@@ -270,8 +300,15 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json(400, {"error": "JSON 格式錯誤"})
         if not valid(doc):
             return self.send_json(400, {"error": "資料結構不對"})
+        # Reject saves from a tab that loaded an older copy, so it cannot wipe newer edits.
+        base = self.headers.get("X-Base-Version")
+        if base is None:
+            return self.send_json(409, {"error": "網頁版本太舊，請重新整理頁面"})
+        if base != version(target):
+            return self.send_json(409, {"error": "資料已在別的分頁或裝置更新"})
+        doc.pop("_version", None)
         save(doc, target)
-        return self.send_json(200, {"ok": True})
+        return self.send_json(200, {"ok": True, "version": version(target)})
 
     def log_message(self, fmt, *args):
         if self.command == "PUT" or not str(args[1] if len(args) > 1 else "").startswith(("2", "3")):
