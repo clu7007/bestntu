@@ -18,7 +18,7 @@ import secrets
 import shutil
 import subprocess
 import tempfile
-from urllib.parse import parse_qs, urljoin, urlparse
+from urllib.parse import unquote, parse_qs, urljoin, urlparse
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -75,6 +75,7 @@ def save(doc, target=DATA) -> None:
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
 ICONS = ROOT / "icons"
+FILES = ROOT / "files"
 
 
 def curl(url, out, max_bytes="3M"):
@@ -276,6 +277,23 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(429 if self.locked() else 401, {"error": "嘗試太多次，請 15 分鐘後再試" if self.locked() else "編輯密碼錯誤"})
             doc = json.loads(PRIVATE.read_text()) if PRIVATE.exists() else {"categories": []}
             return self.send_json(200, {**doc, "_version": version(PRIVATE)})
+        if path.startswith("/files/"):
+            # 私人檔案：只給已登入的人，不會推到 GitHub（files/ 在 .gitignore）
+            if not self.authorized():
+                return self.send_error(HTTPStatus.NOT_FOUND)
+            f = (FILES / unquote(path[len("/files/"):])).resolve()
+            if FILES.resolve() not in f.parents or not f.is_file():
+                return self.send_error(HTTPStatus.NOT_FOUND)
+            body = f.read_bytes()
+            ctype = {".pdf": "application/pdf"}.get(f.suffix.lower(), "application/octet-stream")
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "private, no-store")
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(body)
+            return
         if path not in ("/", "/index.html"):
             p = Path(path)
             if any(part.startswith(".") for part in p.parts) or p.suffix.lower() not in PUBLIC_SUFFIXES or path.startswith("/backups") or p.name == PRIVATE.name:

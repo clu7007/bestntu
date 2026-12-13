@@ -5,3 +5,4 @@ __pycache__/
 # icons of private sites would reveal their URLs
 icons/*.pages.dev.png
 icons/*.ngrok-free.dev.png
+files/
