@@ -412,7 +412,7 @@ function render(){
   $('#editTools').hidden=!editing;$('#addCatBtn').hidden=!editing;$('#undoBtn').disabled=!undo.length;$('#redoBtn').disabled=!redo.length;
   const cnt=c=>c.groups.reduce((a,g)=>a+g.items.length,0);
   $('#nav1').innerHTML=[['all','全部',items.length],['pinned','常用',items.filter(isPin).length]].map(([v,n,k])=>`<a class="side-item${v===view&&!q?' on':''}" href="#${v}"><span class="side-icon">${ICON[v]}</span><span class="side-label">${n}</span><span class="side-count">${k}</span></a>`).join('');
-  $('#nav2').innerHTML=data.categories.map((c,ci)=>`<a class="side-item${c.id===view&&!q?' on':''}" href="#${esc(c.id)}" data-cat="${ci}"${editing?' draggable="true"':''}><span class="side-icon">${c.priv?ICON.lock:ICON.folder}</span><span class="side-label">${esc(c.name)}</span><span class="side-count">${cnt(c)}</span></a>`).join('');
+  $('#nav2').innerHTML=data.categories.map((c,ci)=>`<a class="side-item${c.id===view&&!q?' on':''}" href="#${esc(c.id)}" data-cat="${ci}"${editing?' draggable="true"':''}><span class="side-icon">${c.priv||c.id==='private'?ICON.lock:ICON.folder}</span><span class="side-label">${esc(c.name)}</span><span class="side-count">${cnt(c)}</span></a>`).join('');
   const ti=TYPES.findIndex(t=>t[0]===type);
   $('#types').style.cssText=`--n:${TYPES.length};--i:${ti}`;
   for(const b of document.querySelectorAll('#types button'))b.classList.toggle('on',b.dataset.t===type);
@@ -445,7 +445,7 @@ function render(){
   const plain=!q&&type==='all'&&view!=='pinned';
   const N=data.categories.length;
   data.categories.forEach((cat,ci)=>{
-    if(!cat.priv)flushPins();
+    if(!cat.priv&&cat.id!=='private')flushPins();
     if(!q&&view!=='all'&&view!=='pinned'&&cat.id!==view)return;
     const gs=cat.groups.map((g,gi)=>({g,gi,list:items.filter(it=>it.ci===ci&&it.gi===gi&&match(it)&&(view!=='pinned'||q||isPin(it)))})).filter(x=>x.list.length||(editing&&plain));
     if(!gs.length&&!(editing&&plain))return;

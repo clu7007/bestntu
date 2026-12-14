@@ -1,6 +1,105 @@
 {
  "categories": [
   {
+   "id": "private",
+   "name": "私人",
+   "desc": "自己做的工具與個人筆記",
+   "groups": [
+    {
+     "name": "我的工具",
+     "items": [
+      {
+       "t": "Folio",
+       "u": "https://folio-eh1.pages.dev",
+       "d": "自己做的筆記 app，存筆記與上課整理"
+      },
+      {
+       "t": "Ryx",
+       "u": "https://dodgy-finally-sneezing.ngrok-free.dev",
+       "d": "自己做的量化研究工具"
+      },
+      {
+       "t": "量化策略監控",
+       "u": "https://crouch-kosher-stardust.ngrok-free.dev",
+       "d": "自己做的量化策略監控面板"
+      },
+      {
+       "t": "JPM banker",
+       "u": "https://wyrm-7qi.pages.dev",
+       "pin": 1,
+       "d": "自己做的 JPM 投行面試練習工具"
+      },
+      {
+       "t": "Tutor",
+       "u": "https://tutor-79g.pages.dev",
+       "d": "自己做的家教管理面板"
+      }
+     ]
+    },
+    {
+     "name": "求職資料",
+     "items": [
+      {
+       "t": "投行 400 問（2009 舊版）",
+       "u": "/files/400-IB-Questions.pdf",
+       "n": "BIWS PDF",
+       "pin": true,
+       "d": "舊版，內容大致可用；最新 2025 版見 IB › 面試準備"
+      }
+     ]
+    },
+    {
+     "name": "旅遊筆記",
+     "items": [
+      {
+       "t": "Travel Planner",
+       "u": "https://www.notion.so/340e143c388f80e8a5cde5e0c2030661",
+       "pin": 1,
+       "d": "所有旅行的總入口：即將出發、已完成的行程與模板",
+       "n": "Notion"
+      },
+      {
+       "t": "萊頓準備手冊",
+       "u": "https://folio-eh1.pages.dev/#leiden",
+       "d": "Folio「生活隨筆」裡的萊頓交換手冊，第十章是整學期旅遊規劃",
+       "n": "Folio"
+      },
+      {
+       "t": "日本關西 2027",
+       "u": "https://www.notion.so/37ee143c388f80f38207f74bcc4de3fc",
+       "d": "關西行程：京都、大阪、柯南聖地巡禮與 USJ 柯南世界"
+      },
+      {
+       "t": "成都／澳門",
+       "u": "https://www.notion.so/3bbe143c388f80adac03cc8c4d675fcd",
+       "d": "成都與澳門行程頁"
+      },
+      {
+       "t": "東京之旅",
+       "u": "https://www.notion.so/2d3e143c388f81e88c29de52a572fe3b",
+       "d": "做新行程時複製的模板：航班、行李清單、必備 App、實用連結",
+       "n": "行程模板"
+      },
+      {
+       "t": "歐洲打包清單",
+       "u": "https://www.notion.so/6a1e143c388f825e88e201c954a8bec8",
+       "d": "去歐洲前照著勾的打包與行前清單"
+      },
+      {
+       "t": "外站票小助手",
+       "u": "https://www.notion.so/382e143c388f80d5bbedff80d2200199",
+       "d": "自己的找便宜機票腳本 worldtrip.py 使用方法"
+      },
+      {
+       "t": "旅行資訊攻略",
+       "u": "https://www.notion.so/37ee143c388f80d79d43c47d6211f616",
+       "d": "收藏的歐洲、美國旅遊攻略貼文"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "school",
    "name": "台大",
    "desc": "校務系統、選課、課業資源與校園服務",
@@ -4311,5 +4410,5 @@
    ]
   }
  ],
- "updated": "2026-12-13T06:45:06.048Z"
+ "updated": "2026-12-14T07:28:39.000Z"
 }
