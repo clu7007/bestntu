@@ -189,7 +189,6 @@ label.f select{height:32px;padding:0 8px;border-radius:8px;border:.5px solid var
 .tip.off{transition:opacity 160ms,visibility 0s 160ms}
 .lk:active{transform:perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) scale(.97);transition-duration:90ms}
 .lk>a{position:absolute;inset:0;z-index:1;border-radius:inherit}
-.lk.new{box-shadow:0 0 0 2px var(--accent)}
 .ico{flex:none;position:relative;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;overflow:hidden;background:var(--surface-3);color:var(--text-2);font-size:14px;font-weight:600}
 [data-theme=light] .ico{background:#fff;box-shadow:var(--shadow-card)}
 .ico img{position:absolute;inset:0;width:100%;height:100%;padding:6px;object-fit:contain;background:#fff;border-radius:8px}
@@ -356,7 +355,7 @@ const ICON={all:svg('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13"
 const GRIP='<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
 
-let ver={data:'',priv:''},privLoaded=false,serverSave=false,authed=false,data={categories:[]},view='all',type='all',q='',editing=store.get('ntu-edit',false),fresh=new Set();
+let ver={data:'',priv:''},privLoaded=false,serverSave=false,authed=false,data={categories:[]},view='all',type='all',q='',editing=store.get('ntu-edit',false);
 let local=store.get('ntu-stars',{});
 const undo=[],redo=[],iconVer={};
 
@@ -402,7 +401,7 @@ function hl(text){
 const ce=f=>editing?` contenteditable="plaintext-only" spellcheck="false" data-f="${f}"`:'';
 // 圖示：先用 icons/ 裡的本機檔，沒有就用 Google favicon 服務，再沒有就顯示首字
 const ico=it=>it.u.startsWith('/files/')?`<span class="ico" style="font-size:11px;letter-spacing:.02em">PDF</span>`:`<span class="ico">${esc((it.h[0]||'?').toUpperCase())}<img alt="" loading="lazy" decoding="async" src="icons/${esc(it.h)}.png${iconVer[it.h]?'?v='+iconVer[it.h]:''}" data-h="${esc(it.h)}"></span>`;
-const card=it=>`<div class="lk${fresh.has(it.u)?' new':''}" data-ci="${it.ci}" data-gi="${it.gi}" data-ii="${it.ii}"${editing?' draggable="true" tabindex="0" role="button"':''}><a href="${esc(it.u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.t)}"></a>${ico(it)}<div class="tx"><div class="t1"><span class="tt">${hl(it.t)}</span>${it.k!=='site'?`<span class="ty">${TYPE_LABEL[it.k]}</span>`:''}</div><span class="dm">${q?`${esc(it.cn)} › ${esc(it.g)} · `:''}${it.u.startsWith('/files/')?(it.n?hl(it.n):'私人檔案'):(it.n?hl(it.n)+' · ':'')+hl(it.h)}</span></div><button class="st" type="button" aria-pressed="${isPin(it)}" aria-label="${editing?'設為預設常用':'釘選'} ${esc(it.t)}">${star}</button>${editing?`<button class="x" type="button" aria-label="刪除 ${esc(it.t)}">×</button>`:''}</div>`;
+const card=it=>`<div class="lk" data-ci="${it.ci}" data-gi="${it.gi}" data-ii="${it.ii}"${editing?' draggable="true" tabindex="0" role="button"':''}><a href="${esc(it.u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.t)}"></a>${ico(it)}<div class="tx"><div class="t1"><span class="tt">${hl(it.t)}</span>${it.k!=='site'?`<span class="ty">${TYPE_LABEL[it.k]}</span>`:''}</div><span class="dm">${q?`${esc(it.cn)} › ${esc(it.g)} · `:''}${it.u.startsWith('/files/')?(it.n?hl(it.n):'私人檔案'):(it.n?hl(it.n)+' · ':'')+hl(it.h)}</span></div><button class="st" type="button" aria-pressed="${isPin(it)}" aria-label="${editing?'設為預設常用':'釘選'} ${esc(it.t)}">${star}</button>${editing?`<button class="x" type="button" aria-label="刪除 ${esc(it.t)}">×</button>`:''}</div>`;
 const hbtn=(act,icon,label,dis)=>`<button class="hb" type="button" data-act="${act}" aria-label="${label}" title="${label}"${dis?' disabled':''}>${ICON[icon]}</button>`;
 
 function render(){
@@ -538,7 +537,7 @@ function addUrls(ci,gi,text){
   if(!urls.length){toast('請貼上 http:// 或 https:// 開頭的網址','err');return}
   const dups=[],add=[];
   for(const u of urls){const d=findUrl(u);if(d)dups.push(`${d.t}（${d.cn} › ${d.g}）`);else add.push({t:guessTitle(u),u})}
-  if(add.length){fresh=new Set(add.map(a=>a.u));change(()=>data.categories[ci].groups[gi].items.push(...add),`已新增 ${add.length} 個到「${data.categories[ci].groups[gi].name}」${canMeta()?'，正在抓標題與圖示':''}`);enrich(add.map(a=>a.u))}
+  if(add.length){change(()=>data.categories[ci].groups[gi].items.push(...add),`已新增 ${add.length} 個到「${data.categories[ci].groups[gi].name}」${canMeta()?'，正在抓標題與圖示':''}`);enrich(add.map(a=>a.u))}
   if(dups.length)setTimeout(()=>toast(`已經存在，沒有重複加入：${dups.join('、')}`,'err'),add.length?1800:0);
 }
 
@@ -583,7 +582,7 @@ function saveItem(){
     if(ci===pos.ci&&gi===pos.gi){src[pos.ii]=it;return}
     src.splice(pos.ii,1);data.categories[ci].groups[gi].items.push(it);
   },pos.isNew?`已新增「${t}」`:`已更新「${t}」`);
-  fresh=new Set([u]);$('#item').close();sheet=null;
+  $('#item').close();sheet=null;
   if(canMeta()&&!$('#main').querySelector(`img[data-h="${CSS.escape(host(u))}"]`)?.naturalWidth)enrich([u]);
 }
 
