@@ -38,57 +38,15 @@
     },
     {
      "name": "求職資料",
-     "items": [
-      {
-       "t": "投行 400 問（2009 舊版）",
-       "u": "/files/400-IB-Questions.pdf",
-       "n": "BIWS PDF",
-       "pin": true,
-       "d": "舊版，內容大致可用；最新 2025 版見 IB › 面試準備"
-      }
-     ]
+     "items": []
     },
     {
      "name": "旅遊筆記",
      "items": [
       {
-       "t": "Travel Planner",
-       "u": "https://www.notion.so/340e143c388f80e8a5cde5e0c2030661",
-       "pin": 1,
-       "d": "所有旅行的總入口：即將出發、已完成的行程與模板",
-       "n": "Notion"
-      },
-      {
-       "t": "萊頓準備手冊",
-       "u": "https://folio-eh1.pages.dev/#leiden",
-       "d": "Folio「生活隨筆」裡的萊頓交換手冊，第十章是整學期旅遊規劃",
-       "n": "Folio"
-      },
-      {
-       "t": "日本關西 2027",
-       "u": "https://www.notion.so/37ee143c388f80f38207f74bcc4de3fc",
-       "d": "關西行程：京都、大阪、柯南聖地巡禮與 USJ 柯南世界"
-      },
-      {
-       "t": "成都／澳門",
-       "u": "https://www.notion.so/3bbe143c388f80adac03cc8c4d675fcd",
-       "d": "成都與澳門行程頁"
-      },
-      {
-       "t": "東京之旅",
-       "u": "https://www.notion.so/2d3e143c388f81e88c29de52a572fe3b",
-       "d": "做新行程時複製的模板：航班、行李清單、必備 App、實用連結",
-       "n": "行程模板"
-      },
-      {
        "t": "歐洲打包清單",
        "u": "https://www.notion.so/6a1e143c388f825e88e201c954a8bec8",
        "d": "去歐洲前照著勾的打包與行前清單"
-      },
-      {
-       "t": "外站票小助手",
-       "u": "https://www.notion.so/382e143c388f80d5bbedff80d2200199",
-       "d": "自己的找便宜機票腳本 worldtrip.py 使用方法"
       },
       {
        "t": "旅行資訊攻略",
@@ -164,16 +122,6 @@
        "d": "台大學生的課程評價論壇，看學長姐怎麼評課"
       },
       {
-       "t": "教授評價網",
-       "u": "https://urschool.org/ntu/tag/2178",
-       "d": "學生匿名評價教授與課程"
-      },
-      {
-       "t": "台大成績分布網",
-       "u": "https://ilujack.github.io/NTU-grading.github.io/",
-       "d": "查台大各課程歷年的成績分布"
-      },
-      {
        "t": "成績分布 106–110",
        "u": "https://docs.google.com/spreadsheets/u/0/d/19SBmbcWyqOb6T5s4HS5NDVxaNxheDztwHMlpNcAlHqo/htmlview",
        "d": "106 到 110 學年各課程成績分布的整理表"
@@ -203,11 +151,6 @@
        "t": "領域專長查詢",
        "u": "https://specom.aca.ntu.edu.tw/?lang=zh",
        "d": "查各領域專長需要修哪些課"
-      },
-      {
-       "t": "必修選修學分查詢",
-       "u": "http://140.112.161.31/NTUVoxCourse/index.php/uquery/index",
-       "d": "查各系必修、選修學分的規定"
       },
       {
        "t": "臺大暑修網站",
@@ -268,11 +211,6 @@
        "t": "台大數學網",
        "u": "https://episte.math.ntu.edu.tw/entries/",
        "d": "台大數學系的數學科普文章"
-      },
-      {
-       "t": "臺大微積分教學網站",
-       "u": "https://www.math.ntu.edu.tw/~calc/course.html",
-       "d": "台大微積分課程的講義與考古題"
       },
       {
        "t": "Excel進階實務應用",
@@ -345,11 +283,6 @@
        "t": "台大新生入學服務網",
        "u": "https://reg.aca.ntu.edu.tw/newstu/UND/INDEX.htm",
        "d": "新生入學要辦的手續與時程"
-      },
-      {
-       "t": "台大新生入學指南",
-       "u": "https://drive.google.com/file/d/14SHUbzQIl458sIEc65BFlEWPzdBouHoQ/view",
-       "d": "新生入學指南 PDF"
       },
       {
        "t": "台大生活指南",
@@ -570,21 +503,6 @@
        "d": "台股即時報價、新聞與個股資訊"
       },
       {
-       "t": "經濟日報",
-       "u": "https://money.udn.com/money/index",
-       "d": "經濟日報財經新聞，產業與股市"
-      },
-      {
-       "t": "優分析",
-       "u": "https://uanalyze.com.tw/",
-       "d": "台美股產業分析文章與市場數據"
-      },
-      {
-       "t": "股感",
-       "u": "https://www.stockfeel.com.tw/",
-       "d": "用淺白方式講投資與財經知識的平台"
-      },
-      {
        "t": "MoneyDJ 理財網",
        "u": "https://www.moneydj.com/",
        "d": "台股新聞、基金與產業資料"
@@ -657,6 +575,10 @@
        "u": "https://www.alphamemo.ai/",
        "d": "免費看法說會逐字稿和重點摘要",
        "n": "逐字稿"
+      },
+      {
+       "t": "台股法說會資料庫",
+       "u": "https://finmoconf.diveinvest.net/"
       }
      ]
     },
@@ -753,34 +675,10 @@
        "d": "日經英文版，亞洲企業、半導體供應鏈與台日韓產業報導最強；部分付費。"
       },
       {
-       "t": "鉅亨網",
-       "u": "https://www.cnyes.com/",
-       "n": "即時新聞",
-       "d": "台灣最大財經新聞與行情網站，台股、美股、外匯與期貨即時新聞一站看齊。"
-      },
-      {
-       "t": "財訊",
-       "u": "https://www.wealth.com.tw/",
-       "n": "深度週刊",
-       "d": "財訊雙週刊網站，台灣產業、企業內幕與投資題材深度報導，消息面靈通；部分付費。"
-      },
-      {
-       "t": "今周刊",
-       "u": "https://www.businesstoday.com.tw/",
-       "n": "財經週刊",
-       "d": "台灣主流財經週刊，投資理財、產業與企業專題報導，適合掌握本地市場話題。"
-      },
-      {
        "t": "華爾街見聞",
        "u": "https://wallstreetcn.com/",
        "pin": 1,
        "d": "中文財經新聞，即時快訊與市場分析"
-      },
-      {
-       "t": "Mega 投資報告",
-       "u": "https://mega.nz/login",
-       "pin": 1,
-       "d": "MEGA 雲端硬碟裡存的投資報告"
       }
      ]
     },
@@ -828,18 +726,6 @@
        "u": "https://podcasts.apple.com/us/podcast/capital-allocators/id1223764016",
        "n": "買方",
        "d": "Ted Seides 訪談退休基金、校務基金與 PE 經理人，了解機構投資買方如何配置資產。"
-      },
-      {
-       "t": "股癌 Gooaye",
-       "u": "https://podcasts.apple.com/tw/podcast/gooaye-%E8%82%A1%E7%99%8C/id1500839292",
-       "n": "中文",
-       "d": "台灣收聽量最高的投資 Podcast，主持人謝孟恭聊美台股、科技產業與交易心態。"
-      },
-      {
-       "t": "M觀點",
-       "u": "https://podcasts.apple.com/tw/podcast/id1487378625",
-       "n": "中文",
-       "d": "Miula 主持的中文 Podcast，分析科技巨頭、商業模式與投資觀念，適合建立商業思維。"
       }
      ]
     },
@@ -887,12 +773,6 @@
        "u": "https://www.youtube.com/@yutinghaofinance",
        "n": "中文總經",
        "d": "游庭皓每日財經直播，整理美國總經數據、債市與台股動向，中文追總經最勤的頻道。"
-      },
-      {
-       "t": "柴鼠兄弟",
-       "u": "https://www.youtube.com/@zrbro",
-       "n": "中文入門",
-       "d": "台灣百萬訂閱理財頻道，用動畫講 ETF、存股與基礎投資觀念，入門友善。"
       },
       {
        "t": "市場先生",
@@ -1261,12 +1141,6 @@
      "name": "面試準備",
      "items": [
       {
-       "t": "400 問 2025 版",
-       "u": "https://mergersandinquisitions.com/400-questions-investment-banking/",
-       "n": "BIWS 免費",
-       "d": "BIWS 投行 400 問最新 2025 版，207 頁，留 email 免費寄 PDF"
-      },
-      {
        "t": "FE 投行 45 題",
        "u": "https://www.fe.training/free-resources/investment-banking/45-ultimate-investment-banking-interview-questions-2026-edition/",
        "n": "2026 版",
@@ -1487,12 +1361,6 @@
        "d": "金融業專門求職網香港站，有 IB 職缺與業界新聞（裁員、招募、薪資），也有新加坡站。"
       },
       {
-       "t": "offer幫",
-       "u": "https://offerbang.io/course?wpm=2.6.164.2",
-       "d": "給留學生的金融求職課程",
-       "n": "金融求職"
-      },
-      {
        "t": "全明星导师公开课",
        "u": "https://offerbang.io/webinar",
        "d": "求職導師的公開課"
@@ -1566,18 +1434,6 @@
     {
      "name": "交易文件與範例",
      "items": [
-      {
-       "t": "Dell 下市案文件",
-       "u": "https://www.sec.gov/Archives/edgar/data/826083/000119312513134593/",
-       "d": "Dell 私有化申報附件，Exhibit (c) 收錄 JPM 與 Evercore 給特別委員會的真實估值簡報",
-       "n": "SC 13E-3"
-      },
-      {
-       "t": "Twitter 併購委託書",
-       "u": "https://www.sec.gov/Archives/edgar/data/1418091/000119312522202163/d283119ddefm14a.htm",
-       "d": "440 億美元收購案的正式委託書，可讀交易背景、Goldman 與 JPM 公平意見及估值分析摘要",
-       "n": "DEFM14A"
-      },
       {
        "t": "IPO 資訊專區",
        "u": "https://mopsov.twse.com.tw/IPO/imformationhub.html",
@@ -1700,16 +1556,6 @@
      "name": "線上課程",
      "items": [
       {
-       "t": "Coursera (英文)",
-       "u": "https://www.coursera.org/",
-       "d": "世界名校的線上課程，可拿證書"
-      },
-      {
-       "t": "edX (英文)",
-       "u": "https://www.edx.org/",
-       "d": "哈佛、MIT 等名校的線上課程"
-      },
-      {
        "t": "Class Central",
        "u": "https://www.classcentral.com/",
        "d": "彙整各大學免費線上課程的搜尋站",
@@ -1731,11 +1577,6 @@
        "d": "語言、音樂等一對一線上課"
       },
       {
-       "t": "全國夏季學院",
-       "u": "https://www.n2.org.tw/",
-       "d": "暑假可跨校修的線上課程，學分可承認"
-      },
-      {
        "t": "台灣全民學習平台",
        "u": "https://taiwanlife.org/?redirect=0",
        "d": "政府的終身學習課程平台"
@@ -1751,11 +1592,6 @@
      "name": "英文與檢定",
      "items": [
       {
-       "t": "Engoo 英文資源平台",
-       "u": "https://engoo.com.tw/app/materials/en",
-       "d": "英文教材庫，依程度與主題分類"
-      },
-      {
        "t": "Episoden",
        "u": "https://www.episoden.com/en/",
        "d": "免費和外國人視訊練英文口說",
@@ -1766,11 +1602,6 @@
        "u": "https://teemi.tw/",
        "d": "英語授課能力測驗，測說和寫",
        "n": "英文說寫"
-      },
-      {
-       "t": "培力英檢平台",
-       "u": "https://bestep.tw/Resource/detail?id=6e3feab69aef4b23b13a61e1bbdc9669",
-       "d": "培力英檢資源與準備文章"
       },
       {
        "t": "Easy test",
@@ -1891,21 +1722,6 @@
      ]
     },
     {
-     "name": "數學",
-     "items": [
-      {
-       "t": "微積分總動員",
-       "u": "https://sites.google.com/site/calculusteaching/home/calculus/exercises",
-       "d": "微積分習題下載"
-      },
-      {
-       "t": "Desmos 繪圖計算機",
-       "u": "https://www.desmos.com/calculator",
-       "d": "免費線上繪圖計算機，畫函數圖形"
-      }
-     ]
-    },
-    {
      "name": "程式與工具",
      "items": [
       {
@@ -1914,19 +1730,9 @@
        "d": "免費學程式的互動課程"
       },
       {
-       "t": "CS 自學資源",
-       "u": "https://www.notion.so/10ee143c388f800c872bc9bfc3166931?source=copy_link",
-       "d": "資工自學資源整理的 Notion 頁面"
-      },
-      {
        "t": "IT 證書刷題網站",
        "u": "https://www.examprepper.co/",
        "d": "IT 證照考題練習"
-      },
-      {
-       "t": "IOT 資料檔案",
-       "u": "https://drive.google.com/drive/folders/16CcLopa2zyiI-UBgKX8dTiKQkMQI6s1k?usp=sharing",
-       "d": "物聯網課程資料（自用）"
       },
       {
        "t": "LeetCode",
@@ -1943,11 +1749,6 @@
     {
      "name": "音樂",
      "items": [
-      {
-       "t": "樂理網站",
-       "u": "https://bestntu.neocities.org/",
-       "d": "樂理學習網站"
-      },
       {
        "t": "鋼琴全套教學",
        "u": "https://www.bilibili.com/video/BV1RS411F7LR/?spm_id_from=333.1387.favlist.content.click&vd_source=e8c3cd060ecd6c6dd436c12c92e7efc2",
@@ -2041,11 +1842,6 @@
      "name": "興趣技能",
      "items": [
       {
-       "t": "西洋棋自學資源推薦",
-       "u": "https://docs.google.com/document/d/1u1YeMY4rhEPEQPTW7Ym9kEIhp5zFLSUaMyt9z268Mr4/edit?tab=t.0",
-       "d": "西洋棋自學資源整理"
-      },
-      {
        "t": "銷售",
        "u": "https://www.bilibili.com/video/BV16X4y1R7wA/?spm_id_from=333.1387.favlist.content.click&vd_source=e8c3cd060ecd6c6dd436c12c92e7efc2",
        "d": "B 站上的銷售技巧課"
@@ -2108,12 +1904,6 @@
        "d": "上傳資料後，用 AI 讀懂 PDF、生成摘要和 Podcast"
       },
       {
-       "t": "Turbo AI",
-       "u": "https://www.turbolearn.ai/dashboard",
-       "d": "把講課或影片變成筆記和閃卡",
-       "n": "學習助手"
-      },
-      {
        "t": "Storm",
        "u": "https://storm.genie.stanford.edu/",
        "d": "史丹佛做的 AI，自動寫研究型文章",
@@ -2124,33 +1914,12 @@
        "u": "https://felo.ai/zh-Hant/search",
        "d": "AI 搜尋，可生成心智圖和簡報",
        "n": "心智圖"
-      },
-      {
-       "t": "生成式 AI 講義",
-       "u": "https://drive.google.com/drive/folders/1hpoVsIwYkd4U1XN4SpktqPR7Gp4f-34U?usp=drive_link",
-       "d": "生成式 AI 與機器學習的資料"
-      },
-      {
-       "t": "如何用ai幫助學習",
-       "u": "https://www.playpcesor.com/2025/05/deep-research-google-6.html",
-       "d": "用 AI 幫助學習的方法文章"
-      },
-      {
-       "t": "各類AI提示詞大全",
-       "u": "https://github.com/dontriskit/awesome-ai-system-prompts/tree/main",
-       "d": "各家 AI 工具的系統提示詞整理"
       }
      ]
     },
     {
      "name": "視覺化與簡報",
      "items": [
-      {
-       "t": "Napkin AI",
-       "u": "https://app.napkin.ai/signin",
-       "d": "把文字自動變成圖表和視覺圖",
-       "n": "簡報圖"
-      },
       {
        "t": "Flourish",
        "u": "https://flourish.studio/",
@@ -2163,44 +1932,9 @@
      "name": "生成與通用",
      "items": [
       {
-       "t": "Google AI Studio",
-       "u": "https://aistudio.google.com/prompts/new_chat",
-       "d": "Google 的 Gemini 模型測試介面"
-      },
-      {
-       "t": "WolframAlpha",
-       "u": "https://www.wolframalpha.com/",
-       "d": "數學計算與知識引擎，會給步驟"
-      },
-      {
        "t": "Suno ai (生成音樂)",
        "u": "https://suno.com/home",
        "d": "AI 生成音樂"
-      },
-      {
-       "t": "Wegic (生成網站)",
-       "u": "https://wegic.ai/zh-hk",
-       "d": "AI 生成網站"
-      },
-      {
-       "t": "Claude",
-       "u": "https://claude.ai/",
-       "d": "Anthropic 的 AI 助理"
-      },
-      {
-       "t": "ChatGPT",
-       "u": "https://chatgpt.com/",
-       "d": "OpenAI 的 AI 助理"
-      },
-      {
-       "t": "Perplexity",
-       "u": "https://www.perplexity.ai/",
-       "d": "附來源的 AI 搜尋引擎"
-      },
-      {
-       "t": "DeepL 翻譯",
-       "u": "https://www.deepl.com/translator",
-       "d": "翻譯品質很好的翻譯工具"
       }
      ]
     }
@@ -2230,12 +1964,6 @@
        "u": "https://www.overleaf.com/",
        "d": "線上寫 LaTeX，可多人協作",
        "n": "LaTeX"
-      },
-      {
-       "t": "Mathpix",
-       "u": "https://mathpix.com/",
-       "n": "PDF 轉 LaTeX",
-       "d": "截圖數學式或整份 PDF 轉成 LaTeX、Word"
       },
       {
        "t": "Tables Generator",
@@ -2329,25 +2057,6 @@
      ]
     },
     {
-     "name": "筆記與待辦",
-     "items": [
-      {
-       "t": "Notion",
-       "u": "https://www.notion.so/"
-      },
-      {
-       "t": "Obsidian",
-       "u": "https://obsidian.md/",
-       "n": "本機筆記"
-      },
-      {
-       "t": "Todoist",
-       "u": "https://www.todoist.com/",
-       "n": "待辦清單"
-      }
-     ]
-    },
-    {
      "name": "排程與時區",
      "items": [
       {
@@ -2355,11 +2064,6 @@
        "u": "https://www.when2meet.com/",
        "n": "約時間",
        "d": "不用註冊，貼連結讓大家填空檔"
-      },
-      {
-       "t": "Rallly",
-       "u": "https://rallly.co/",
-       "n": "投票約時間"
       },
       {
        "t": "World Time Buddy",
@@ -2372,12 +2076,6 @@
     {
      "name": "Mac 必裝",
      "items": [
-      {
-       "t": "Raycast",
-       "u": "https://www.raycast.com/",
-       "n": "取代 Spotlight",
-       "d": "啟動器、剪貼簿紀錄、視窗管理、計算機一次搞定"
-      },
       {
        "t": "Rectangle",
        "u": "https://rectangleapp.com/",
@@ -2934,11 +2632,6 @@
        "n": "國際處"
       },
       {
-       "t": "交換 FAQ",
-       "u": "https://studyabroad.ntu.edu.tw/exchange-student/faq/",
-       "d": "國際處整理報名資格、語言成績、學費繳交、延畢與學分等常見問題，報名前先掃一遍"
-      },
-      {
        "t": "交換常用表單",
        "u": "https://studyabroad.ntu.edu.tw/exchange-student/common-forms/",
        "d": "下載系所推薦表、成績簽核表、各語言檢定換算對照表，並可查歷年甄選簡章比較規則變化"
@@ -2949,39 +2642,14 @@
        "d": "返國後心得上傳、成績單認證、教務處修課成績登錄與系所學分採計的完整步驟與期限"
       },
       {
-       "t": "行前說明",
-       "u": "https://studyabroad.ntu.edu.tw/exchange-student/pre-departure-instructions/",
-       "d": "錄取後行前說明會資料、出國前須辦理的保險、註冊與學分預審等事項清單"
-      },
-      {
        "t": "台大留學展",
        "u": "https://studyabroadexpo.ntu.edu.tw/",
        "d": "台大線上留學展，看各校交換心得"
       },
       {
-       "t": "OIA 交換學校列表",
-       "u": "https://oia.ntu.edu.tw/outgoing/school.list",
-       "d": "台大可交換的學校列表"
-      },
-      {
        "t": "OIA 歷年錄取分數",
        "u": "https://oiasystem.ntu.edu.tw/OutboundExchange/default/statisticpreview/admission.score.statistic",
        "d": "歷年交換錄取分數統計"
-      },
-      {
-       "t": "社科院姊妹校",
-       "u": "https://coss.ntu.edu.tw/sister_schools.html",
-       "d": "社科院的姊妹校列表"
-      },
-      {
-       "t": "社科院交換",
-       "u": "https://coss.ntu.edu.tw/cp_n_96.html",
-       "d": "社科院（經濟系所屬）院級交換計畫頁，公告院級甄選簡章、時程與相關表件"
-      },
-      {
-       "t": "雙聯學位",
-       "u": "https://studyabroad.ntu.edu.tw/dual-degree/",
-       "d": "校級雙聯學位計畫說明與合作學校，想在海外多拿一個學位者的入口"
       },
       {
        "t": "交換學生手冊",
@@ -3006,11 +2674,6 @@
      "name": "交換心得與社群",
      "items": [
       {
-       "t": "交換心得查詢",
-       "u": "https://oia.ntu.edu.tw/students/outgoing.students.experience",
-       "d": "國際處歷屆出國交換/訪問生心得資料庫，可依學校、年度篩選，選志願前必讀學長姐原文"
-      },
-      {
        "t": "管院交換心得",
        "u": "https://management.ntu.edu.tw/ia/OutgoingExchange/StudentSharing--Outgoing/OutgoingSharing-Asia",
        "d": "管院約 170 篇院級交換心得，分亞洲、歐洲、北美、大洋洲，商學院資訊集中"
@@ -3032,25 +2695,9 @@
        "d": "國企生院級錄取 Sciences Po，比較校級與院級學校數、文件與評分"
       },
       {
-       "t": "備審資料怎麼寫",
-       "u": "https://crossing.cw.com.tw/article/21004",
-       "d": "整理台大、政大、清大等校級交換時程表，並由兩次交換者示範履歷與讀書計畫重點",
-       "n": "換日線"
-      },
-      {
-       "t": "PTT 留學板",
-       "u": "https://www.ptt.cc/bbs/studyabroad/index.html",
-       "d": "老牌留學/交換討論板，可搜尋特定學校的生活、住宿與簽證經驗"
-      },
-      {
        "t": "Dcard 交換學生板",
        "u": "https://www.dcard.tw/f/exchange_student",
        "d": "學生匿名分享交換申請結果、學海獎學金與各國生活心得，看近期實況很快"
-      },
-      {
-       "t": "柏克萊交換攻略",
-       "u": "https://itsirenec.medium.com/%E4%BA%A4%E6%8F%9B%E7%94%9F%E5%AD%98%E6%94%BB%E7%95%A5-%E5%8A%A0%E5%B7%9E%E5%A4%A7%E5%AD%B8%E6%9F%8F%E5%85%8B%E8%90%8A%E5%88%86%E6%A0%A1-uc-berkeley-%E7%94%9F%E6%B4%BB%E7%AF%87-%E4%B8%8A-f64048167285",
-       "d": "柏克萊交換生的經驗攻略"
       }
      ]
     },
@@ -3711,11 +3358,6 @@
        "u": "https://www.couchsurfing.com/",
        "d": "借住當地人家或參加城市聚會認識在地人；現需付小額年費，借宿務必看評價注意安全。",
        "n": "沙發衝浪"
-      },
-      {
-       "t": "雅高高卡 (Accor)",
-       "u": "https://all.accor.com/a/en.html",
-       "d": "雅高酒店會員"
       }
      ]
     },
@@ -3774,29 +3416,9 @@
        "d": "清艙機票資訊粉專"
       },
       {
-       "t": "便宜機票訂法",
-       "u": "https://www.instagram.com/reel/DJbZ8DvTgbO/",
-       "d": "IG 短片，便宜機票訂法"
-      },
-      {
-       "t": "登機流程教學",
-       "u": "https://www.instagram.com/reel/DKeYpGwPXfN/",
-       "d": "IG 短片，登機流程教學"
-      },
-      {
        "t": "背包客棧",
        "u": "https://www.backpackers.com.tw/forum/",
        "d": "台灣最大自助旅行論壇，機票、外站票、四段票、各國交通住宿實戰問答，買票前必搜。"
-      },
-      {
-       "t": "自動通關 e-Gate",
-       "u": "https://www.immigration.gov.tw/5385/7445/7889/",
-       "d": "移民署官方 e-Gate 說明，註冊資格、地點與使用方式；註冊後出入境刷護照免排人工櫃台。"
-      },
-      {
-       "t": "台灣虎航 線上報到",
-       "u": "https://www.tigerairtw.com/zh-tw/manage/check-in",
-       "d": "台灣虎航官方網路報到入口，飛日韓常用廉航；提前報到省排隊，順便加購行李與選位。"
       },
       {
        "t": "ITA Matrix",
@@ -3906,11 +3528,6 @@
        "t": "澳門旅遊局",
        "u": "https://www.macaotourism.gov.mo/zh-hant/",
        "d": "澳門官方旅遊網站，世遺景點、節慶、交通與入境須知；台灣居民可免簽停留 30 天。"
-      },
-      {
-       "t": "台胞證",
-       "u": "https://www.nia.gov.cn/",
-       "d": "中國官方出入境主管機關，台灣居民來往大陸通行證（台胞證）規定與口岸簽注資訊來源。"
       }
      ]
     },
@@ -3931,22 +3548,6 @@
        "t": "Rick Steves Europe",
        "u": "https://www.ricksteves.com/europe",
        "d": "歐洲旅遊權威 Rick Steves 免費攻略，行程、火車與省錢技巧，遊歐必看。"
-      },
-      {
-       "t": "Layla AI",
-       "u": "https://layla.ai/zh",
-       "d": "AI 旅遊行程規劃",
-       "n": "行程規劃"
-      },
-      {
-       "t": "Klook",
-       "u": "https://www.klook.com/zh-TW/",
-       "d": "旅遊行程與門票預訂"
-      },
-      {
-       "t": "Wanderlog 行程規劃",
-       "u": "https://wanderlog.com/",
-       "d": "把景點、訂位、交通排進地圖與時間軸的免費行程規劃工具，可多人共同編輯、離線查看。"
       }
      ]
     }
@@ -4345,17 +3946,6 @@
        "d": "PTT 省錢版，各種優惠情報"
       },
       {
-       "t": "大學生訂閱串流優惠",
-       "u": "https://jcshawn.com/rescoures-discount-of-university/#Youtube_Premium_%E5%AD%B8%E7%94%9F%E6%96%B9%E6%A1%88",
-       "d": "大學生訂閱串流的優惠整理"
-      },
-      {
-       "t": "學生折扣 80+",
-       "u": "https://www.collegedata.com/resources/study-break/best-student-discounts-to-use-in-college",
-       "d": "美國學生折扣整理",
-       "n": "美國"
-      },
-      {
        "t": "限時免費app情報",
        "u": "https://www.newmobilelife.com/category/apps-%e6%83%85%e5%a0%b1/%e9%99%90%e6%99%82%e5%85%8d%e8%b2%bb%e6%83%85%e5%a0%b1/",
        "d": "App 限時免費情報"
@@ -4364,31 +3954,6 @@
        "t": "出清台大 (FB社團)",
        "u": "https://www.facebook.com/groups/1219393348937222/?sorting_setting=CHRONOLOGICAL_LISTINGS",
        "d": "台大、師大、台科大二手交易社團"
-      }
-     ]
-    },
-    {
-     "name": "社群與其他",
-     "items": [
-      {
-       "t": "巴哈姆特",
-       "u": "https://home.gamer.com.tw/bookmark.php?owner=clu7001",
-       "d": "巴哈姆特，遊戲與動漫社群"
-      },
-      {
-       "t": "Facebook",
-       "u": "https://www.facebook.com/",
-       "d": "Facebook"
-      },
-      {
-       "t": "Threads",
-       "u": "https://www.threads.com/@kaiser.en?hl=zh-tw",
-       "d": "Threads"
-      },
-      {
-       "t": "駝背矯正",
-       "u": "https://www.facebook.com/share/1Ge8r9N17S/?mibextid=wwXIfr",
-       "d": "駝背矯正影片"
       }
      ]
     },
@@ -4410,5 +3975,5 @@
    ]
   }
  ],
- "updated": "2026-12-14T07:28:39.000Z"
+ "updated": "2026-12-22T18:23:04.211Z"
 }
