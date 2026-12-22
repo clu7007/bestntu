@@ -498,7 +498,40 @@ async function saveServer(msg){
   }catch(e){toast(`儲存失敗：${e.message}。資料仍暫存在這台裝置`,'err')}
 }
 const b64=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(r)};
-async function sync(msg){
+// GitHub 寫入排隊執行，避免同時提交互相衝突
+let ghChain=Promise.resolve();
+const sync=msg=>ghChain=ghChain.then(()=>pushData(msg));
+// 一般模式的星號：先記在 ntu-stars（離線也不會掉），能同步的裝置再寫進 data.json
+const canSync=()=>serverSave?hasAuth():!!(store.get('ntu-gh',null)||{}).token;
+const applyStars=(doc,stars)=>{for(const c of doc.categories)for(const g of c.groups)for(const it of g.items)if(it.u in stars){if(stars[it.u])it.pin=1;else delete it.pin}};
+const doneStars=stars=>{for(const u in stars)if(local[u]===stars[u])delete local[u];store.set('ntu-stars',local)};
+let starTimer;
+function queueStars(){if(!canSync()||!Object.keys(local).length)return;clearTimeout(starTimer);starTimer=setTimeout(()=>{ghChain=ghChain.then(flushStars)},1200)}
+async function flushStars(){
+  const busy=()=>editing||!!document.querySelector('dialog[open]');
+  if(busy()||!canSync()||!Object.keys(local).length)return;
+  if(serverSave){const stars={...local};applyStars(data,stars);doneStars(stars);persist('已更新常用');return}
+  const gh=store.get('ntu-gh',null),api=`https://api.github.com/repos/${gh.repo}/contents/data.json`;
+  const h={Authorization:`Bearer ${gh.token}`,Accept:'application/vnd.github+json'};
+  try{
+    const cur=await fetch(`${api}?ref=${encodeURIComponent(gh.branch)}`,{headers:h,cache:'no-store'});
+    if(!cur.ok)throw new Error(cur.status===401?'Token 無效或過期':`讀取失敗 (${cur.status})`);
+    const j=await cur.json(),remote=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
+    if(busy())return;
+    // 以較新的一份為底，只改星號，不蓋掉其他裝置剛做的編輯
+    const newer=(remote.updated||'')>(data.updated||''),stars={...local},doc=newer?remote:JSON.parse(JSON.stringify(pub()));
+    applyStars(doc,stars);doc.updated=new Date().toISOString();
+    const r=await fetch(api,{method:'PUT',headers:h,body:JSON.stringify({message:'更新資源：常用',content:b64(JSON.stringify(doc,null,1)+'\n'),sha:j.sha,branch:gh.branch})});
+    if(!r.ok)throw new Error(r.status===403||r.status===404?'Token 沒有這個 repo 的寫入權限':`提交失敗 (${r.status})`);
+    if(newer&&!busy()){data=doc;undo.length=0;redo.length=0;if(view!=='all'&&view!=='pinned'&&!data.categories.some(c=>c.id===view))view='all'}
+    else{applyStars(data,stars);if(!newer&&(data.updated||'')<doc.updated)data.updated=doc.updated}
+    if(!newer||data===doc)store.set('ntu-data',pub());
+    doneStars(stars);if(!busy())render();
+    toast('常用已同步，其他裝置約一分鐘後更新');
+    queueStars();
+  }catch(e){toast(`星號同步失敗：${e.message}。星號仍存在這台裝置`,'err')}
+}
+async function pushData(msg){
   const gh=store.get('ntu-gh',null);if(!gh||!gh.token)return;
   const api=`https://api.github.com/repos/${gh.repo}/contents/data.json`;
   const h={Authorization:`Bearer ${gh.token}`,Accept:'application/vnd.github+json'};
@@ -614,8 +647,8 @@ $('#main').addEventListener('click',e=>{
   if(e.target.id==='qMore'){qAll=true;render();return}
   const s=e.target.closest('.st'),x=e.target.closest('.x'),b=e.target.closest('.hb'),card=e.target.closest('.lk');
   if(s){const{ci,gi,ii}=at(s),it=data.categories[ci].groups[gi].items[ii];
-    if(editing)change(()=>{if(it.pin)delete it.pin;else it.pin=1},it.pin?`「${it.t}」移出常用`:`「${it.t}」設為常用`);
-    else{const v=!isPin(it);if(v===!!it.pin)delete local[it.u];else local[it.u]=v;store.set('ntu-stars',local);render()}
+    if(editing){delete local[it.u];store.set('ntu-stars',local);change(()=>{if(it.pin)delete it.pin;else it.pin=1},it.pin?`「${it.t}」移出常用`:`「${it.t}」設為常用`)}
+    else{const v=!isPin(it);if(v===!!it.pin&&!canSync())delete local[it.u];else local[it.u]=v;store.set('ntu-stars',local);render();queueStars()}
     return}
   if(x){const{ci,gi,ii}=at(x),it=data.categories[ci].groups[gi].items[ii];change(()=>data.categories[ci].groups[gi].items.splice(ii,1),`已刪除「${it.t}」，可按復原`);return}
   if(b){
@@ -775,7 +808,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='e'&&!typing&&!e.metaKey&&!e.ctrlKey&&!document.querySelector('dialog[open]')){$('#editBtn').click()}
 });
 $('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(pub(),null,1));toast('已複製 data.json，貼到 repo 即可')}catch(err){toast('瀏覽器不允許複製','err')}});
-$('#editBtn').addEventListener('click',()=>{editing=!editing;store.set('ntu-edit',editing);setQ('');$('#q').value='';render()});
+$('#editBtn').addEventListener('click',()=>{editing=!editing;store.set('ntu-edit',editing);setQ('');$('#q').value='';render();if(!editing)queueStars()});
 
 /* 設定 */
 function openSettings(){const g=store.get('ntu-gh',{});$('#keyBox').hidden=!serverSave;$('#editKey').value='';$('#editKey').placeholder=authed?'這台裝置已登入，不用再輸入':'輸入一次，這台裝置就會記住';$('#ghRepo').value=g.repo||'clu7007/bestntu';$('#ghBranch').value=g.branch||'main';$('#ghToken').value=g.token||'';if(!$('#gh').open)$('#gh').showModal()}
@@ -787,7 +820,7 @@ $('#ghSave').addEventListener('click',()=>{
   if(serverSave&&$('#editKey').value.trim())store.set('ntu-key',$('#editKey').value.trim());
   $('#gh').close();
   if(serverSave){if(privLoaded)saveServer('已儲存');else loadPrivate(true)}
-  if($('#ghToken').value.trim())sync('同步目前資料');
+  if($('#ghToken').value.trim()){sync('同步目前資料');queueStars()}
 });
 
 /* 瀏覽 */
@@ -879,7 +912,7 @@ const info=fetch('api/info',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
 fetch('data.json',{cache:'no-store'}).then(async r=>{ver.data=r.headers.get('X-Version')||'';const remote=await r.json();await info;return remote}).then(remote=>{
   // 由 Mac 提供時以 Mac 上的檔案為準；GitHub Pages 才用這台裝置較新的暫存
   data=!serverSave&&saved&&(saved.updated||'')>(remote.updated||'')?saved:remote;route();
-  loadPrivate(false);
+  loadPrivate(false).then(queueStars);
 }).catch(()=>{if(saved){data=saved;route()}else $('#main').innerHTML='<div class="empty"><p>讀不到 data.json。</p></div>'});
 }
 </script>
