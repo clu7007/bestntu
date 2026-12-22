@@ -11,7 +11,8 @@
       {
        "t": "Folio",
        "u": "https://folio-eh1.pages.dev",
-       "d": "自己做的筆記 app，存筆記與上課整理"
+       "d": "自己做的筆記 app，存筆記與上課整理",
+       "pin": 1
       },
       {
        "t": "Ryx",
@@ -195,7 +196,8 @@
       {
        "t": "經濟系課程資料庫",
        "u": "https://ntu-econ.github.io/database/curriculum",
-       "d": "經濟系學會整理的各科講義與考古題，經原、微積分、個經、總經、統計、計量、會計、財管等"
+       "d": "經濟系學會整理的各科講義與考古題，經原、微積分、個經、總經、統計、計量、會計、財管等",
+       "pin": 1
       },
       {
        "t": "管院金融資料庫",
@@ -230,7 +232,8 @@
       {
        "t": "台大國際事務處",
        "u": "https://oia.ntu.edu.tw/",
-       "d": "台大國際事務處，交換、外籍生與國際合作"
+       "d": "台大國際事務處，交換、外籍生與國際合作",
+       "pin": 1
       },
       {
        "t": "台大心理健康補助",
@@ -240,7 +243,6 @@
       {
        "t": "台大學生財務支援",
        "u": "https://my.ntu.edu.tw/fao/search.aspx",
-       "pin": 1,
        "d": "台大學生獎助學金、急難救助查詢"
       },
       {
@@ -319,7 +321,6 @@
       {
        "t": "財報狗",
        "u": "https://statementdog.com/analysis/BRK.B",
-       "pin": 1,
        "d": "台股、美股財報數據與圖表，看公司體質"
       },
       {
@@ -332,7 +333,6 @@
       {
        "t": "Trading Economics",
        "u": "https://tradingeconomics.com/united-states/jobless-claims",
-       "pin": 1,
        "d": "美國每週初領失業金數據與歷史走勢",
        "n": "初領失業金"
       },
@@ -390,7 +390,8 @@
        "t": "美債殖利率曲線",
        "u": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
        "n": "官方利率",
-       "d": "美國財政部每日公布的各天期公債殖利率官方數據，看倒掛、算折現率的原始來源"
+       "d": "美國財政部每日公布的各天期公債殖利率官方數據，看倒掛、算折現率的原始來源",
+       "pin": 1
       },
       {
        "t": "Macrotrends",
@@ -402,7 +403,8 @@
        "t": "World Gov Bonds",
        "u": "https://www.worldgovernmentbonds.com/",
        "n": "各國公債",
-       "d": "全球各國公債殖利率、殖利率曲線、CDS 與主權評等比較，看國際利差必備"
+       "d": "全球各國公債殖利率、殖利率曲線、CDS 與主權評等比較，看國際利差必備",
+       "pin": 1
       },
       {
        "t": "恐懼貪婪指數",
@@ -489,7 +491,8 @@
        "t": "觀測站電子書",
        "u": "https://doc.twse.com.tw/server-java/t57sb01",
        "d": "下載台股公司財報、年報的 PDF",
-       "n": "財報 PDF"
+       "n": "財報 PDF",
+       "pin": 1
       },
       {
        "t": "Goodinfo",
@@ -578,7 +581,8 @@
       },
       {
        "t": "台股法說會資料庫",
-       "u": "https://finmoconf.diveinvest.net/"
+       "u": "https://finmoconf.diveinvest.net/",
+       "pin": 1
       }
      ]
     },
@@ -1363,7 +1367,8 @@
       {
        "t": "全明星导师公开课",
        "u": "https://offerbang.io/webinar",
-       "d": "求職導師的公開課"
+       "d": "求職導師的公開課",
+       "pin": 1
       }
      ]
     },
@@ -1421,13 +1426,15 @@
       {
        "t": "Macabacus",
        "u": "https://macabacus.com/learn",
-       "d": "源自投行訓練的併購模型、LBO、DCF 與會計教學文章，逐項解釋模型每個區塊；部分範本需試用"
+       "d": "源自投行訓練的併購模型、LBO、DCF 與會計教學文章，逐項解釋模型每個區塊；部分範本需試用",
+       "pin": 1
       },
       {
        "t": "Excel 快捷鍵",
        "u": "https://corporatefinanceinstitute.com/resources/excel/excel-shortcuts-pc-mac/",
        "d": "建模常用 Excel 快捷鍵與格式設定對照表，投行實習前把手離開滑鼠的必備清單",
-       "n": "CFI"
+       "n": "CFI",
+       "pin": 1
       }
      ]
     },
@@ -2992,7 +2999,6 @@
       {
        "t": "Opportunities Corners",
        "u": "https://opportunitiescorners.com/",
-       "pin": 1,
        "d": "國際全額獎學金、實習與會議資訊"
       },
       {
@@ -3418,7 +3424,8 @@
       {
        "t": "背包客棧",
        "u": "https://www.backpackers.com.tw/forum/",
-       "d": "台灣最大自助旅行論壇，機票、外站票、四段票、各國交通住宿實戰問答，買票前必搜。"
+       "d": "台灣最大自助旅行論壇，機票、外站票、四段票、各國交通住宿實戰問答，買票前必搜。",
+       "pin": 1
       },
       {
        "t": "ITA Matrix",
@@ -3542,7 +3549,8 @@
       {
        "t": "Atlas Obscura",
        "u": "https://www.atlasobscura.com/",
-       "d": "收錄全球冷門奇特景點的地圖資料庫，想找非觀光客路線或小眾秘境時很好用。"
+       "d": "收錄全球冷門奇特景點的地圖資料庫，想找非觀光客路線或小眾秘境時很好用。",
+       "pin": 1
       },
       {
        "t": "Rick Steves Europe",
@@ -3975,5 +3983,5 @@
    ]
   }
  ],
- "updated": "2026-12-22T18:23:04.211Z"
+ "updated": "2026-12-22T18:48:18.086Z"
 }
